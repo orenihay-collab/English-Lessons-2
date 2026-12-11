@@ -3,7 +3,11 @@
  * ENGLISH ADVENTURE 3.0 — Media registry & Google Drive asset helper (Media.gs)
  * The app ships with an original built-in vector illustration library, so it
  * works with zero uploads. Optional family artwork uploaded to Drive overrides:
- *   avatar_alon, avatar_eitan, world_map  (any image type, matched by file name)
+ *   avatar_alon, avatar_eitan  (child avatars)
+ *   world_map                  (home map background)
+ *   world_animal_kingdom, world_food_city, world_<id>  (world screen scenes)
+ *   navi                       (companion picture on the entry screen)
+ *   Matched by file base-name, any image type, in any sub-folder.
  * ============================================================================
  */
 var MEDIA_ROOT = 'ENGLISH_ADVENTURE_MEDIA';

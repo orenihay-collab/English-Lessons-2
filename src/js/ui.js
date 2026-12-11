@@ -70,7 +70,7 @@ UI.soundPanel=function(){
 /* ---------- PICKER: names only, no comparison between siblings (PRD 3.0) ---------- */
 UI.screens.picker=function(r){
   var box=h('div',{class:'pick'});r.appendChild(box);
-  box.appendChild(h('div',{class:'col center',style:'align-items:center'},h('div',{html:EA.navi('cheer')}),h('span',{class:'brand en',style:'font-size:1.4rem'},'English Adventure'),h('h1',{},'מי יוצא היום להרפתקה?'),h('p',{class:'mute'},'לכל אחד יש עולם ומסלול משלו.')));
+  box.appendChild(h('div',{class:'col center',style:'align-items:center'},(S.media.navi?h('img',{src:S.media.navi,alt:'Navi',style:'width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 8px 30px #0006'}):h('div',{html:EA.navi('cheer')})),h('span',{class:'brand en',style:'font-size:1.4rem'},'English Adventure'),h('h1',{},'מי יוצא היום להרפתקה?'),h('p',{class:'mute'},'לכל אחד יש עולם ומסלול משלו.')));
   box.appendChild(h('div',{class:'row wrapf center',style:'gap:22px'},S.ids.map(function(id){var c=EA.CHILDREN[id];return h('button',{class:'who',onclick:function(){EA.sfx('open');UI.child=id;var s=S.child(id);V.speak('Hi '+s.name+'! Welcome back.','en');UI.go('home');}},UI.avatar(id,'xl'),h('b',{style:'font-size:1.5rem'},c.nameHe),h('span',{class:'en mute'},c.name));})));
   box.appendChild(h('button',{class:'btn ghost',onclick:function(){EA.Parent.gate();}},ic('shield'),'אזור הורים'));
 };
@@ -116,7 +116,8 @@ UI.screens.world=function(r,p){
   var s=UI.kid(),wd=EA.WORLDS.find(function(x){return x.id===p.id;});
   UI.page(r,'home',function(w){
     var pr=E.worldProgress(s,wd.id),words=EA.VOCAB.filter(function(x){return x.world===wd.id;});
-    w.appendChild(h('div',{class:'card',style:'background:linear-gradient(135deg,'+wd.c+'40,#101836)'},
+    var scene=S.media['world_'+wd.id];
+    w.appendChild(h('div',{class:'card',style:'background:'+(scene?'linear-gradient(90deg,#101836ee 35%,#10183655),url('+scene+') center/cover':'linear-gradient(135deg,'+wd.c+'40,#101836)')},
       h('div',{class:'row wrapf',style:'gap:18px'},h('div',{html:EA.art(wd.art,'alive',wd.en).replace('<svg','<svg style="width:96px;height:96px"')}),
         h('div',{class:'grow'},h('span',{class:'en b',style:'color:'+wd.c},wd.en),h('h1',{},wd.he),h('p',{class:'mute'},wd.sub),h('p',{class:'small mt'},pr.recall+' מתוך '+pr.n+' מילים אני זוכר לבד · '+pr.master+' בשליטה מלאה')),
         h('div',{class:'col'},h('button',{class:'btn warm big',onclick:function(){EA.Session.start({plan:E.plan(s,{world:wd.id,size:8}),title:wd.he});}},ic('play'),'תרגול באי הזה'),UI.spk(wd.en+'. '+wd.sub,'he',wd.en)))));
