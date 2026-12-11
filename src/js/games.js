@@ -14,7 +14,7 @@ function hud(score,lives,label){return h('div',{class:'row between',style:'posit
 UI.screens.play=function(r){
   UI.page(r,'play',function(w){
     w.appendChild(h('h1',{},'ארקייד משחקים'));w.appendChild(h('p',{class:'mute mt'},'משחקים מחזקים את המילים שכבר פגשתם. שליטה אמיתית מוכחת במשימות — אבל כאן כיף להתאמן!'));
-    var G=[['balloon','פיצוץ בלונים','Balloon Pop','מקשיבים למילה ומפוצצים את הבלון הנכון','#38bdf8','vol'],['memory','קלפי זיכרון','Memory Match','מוצאים זוגות של צליל ותמונה','#22c55e','spark'],['meteor','מגן המטאורים','Meteor Defense','שומעים את המילה ועוצרים את המטאור בזמן','#f43f5e','flame']];
+    var G=[['balloon','פיצוץ בלונים','Balloon Pop','מקשיבים למילה ומפוצצים את הבלון הנכון','#38bdf8','vol'],['memory','קלפי זיכרון','Memory Match','מוצאים זוגות של צליל ותמונה','#22c55e','spark'],['monster','מאכילים את המפלץ','Monster Feeder','המפלץ אומר מה הוא רוצה — מאכילים אותו בתמונה הנכונה','#a855f7','spark'],['meteor','מגן המטאורים','Meteor Defense','שומעים את המילה ועוצרים את המטאור בזמן','#f43f5e','flame']];
     w.appendChild(h('div',{class:'grid g3 mt2'},G.map(function(g){return h('div',{class:'card col',style:'background:linear-gradient(160deg,'+g[4]+'30,#101836)'},h('div',{class:'row between'},h('div',{class:'tile',style:'padding:10px;color:'+g[4]},ic(g[5])),h('span',{class:'en small mute'},g[2])),h('h2',{},g[1]),h('p',{class:'small mute'},g[3]),h('button',{class:'btn pri',onclick:function(){EA.sfx('open');UI.go('game',{g:g[0]});}},ic('play'),'שחק'));})));
   });
 };
@@ -25,7 +25,7 @@ UI.screens.game=function(r,p){
     var box=h('div',{class:'gamebox'});w.appendChild(box);var timers=[];function clean(){timers.forEach(clearInterval);timers=[];V.stop();}UI.leave=clean;
     function done(score,total,title){clean();s.xp+=score;E.checkBadges(s);S.save(s.id);EA.sfx('win');UI.confetti();box.innerHTML='';box.className='gamebox card';
       box.appendChild(h('div',{class:'col center',style:'align-items:center;padding:30px'},h('div',{html:EA.navi('cheer')}),h('h1',{},title),h('p',{class:'num xb',style:'font-size:2rem;color:#fbbf24'},'+'+score),h('p',{class:'mute'},total),h('div',{class:'row'},h('button',{class:'btn go',onclick:function(){UI.go('game',{g:p.g});}},ic('refresh'),'שוב'),h('button',{class:'btn ghost',onclick:function(){UI.go('play');}},'משחק אחר'))));}
-    ({balloon:balloon,memory:memory,meteor:meteor})[p.g]();
+    ({balloon:balloon,memory:memory,meteor:meteor,monster:monster})[p.g]();
     /* ---- BALLOON POP ---- */
     function balloon(){
       box.className='gamebox sky';var words=gameWords(s,14,true),round=0,score=0,lives=3,R=8,cols=['#3b82f6','#22c55e','#f59e0b','#a855f7'];
@@ -59,6 +59,33 @@ UI.screens.game=function(r,p){
             else{lock=true;setTimeout(function(){a.el.classList.remove('f');b.el.classList.remove('f');lock=false;},900);}}};g.appendChild(el);});
     }
     /* ---- METEOR DEFENSE ---- */
+    /* ---- MONSTER FEEDER (PRD §12, listening): the monster asks out loud, the child feeds it the right picture ---- */
+    function monster(){
+      box.className='gamebox mbox';var words=gameWords(s,10,true),round=0,score=0,R=8,first=true;
+      var asks=['I want the {w}!','Give me the {w}, please!','Yum! The {w}!','Where is the {w}?'];
+      var mon='<svg class="monster-svg" viewBox="0 0 200 190"><path d="M60 40 L48 8 L78 32 Z M140 40 L152 8 L122 32 Z" fill="#f472b6"/><ellipse cx="100" cy="110" rx="86" ry="76" fill="#8b5cf6"/><ellipse cx="100" cy="135" rx="56" ry="42" fill="#c4b5fd"/><g class="eyes"><circle cx="70" cy="78" r="20" fill="#fff"/><circle cx="130" cy="78" r="20" fill="#fff"/><circle class="pu" cx="72" cy="82" r="9" fill="#1e1b4b"/><circle class="pu" cx="132" cy="82" r="9" fill="#1e1b4b"/></g><ellipse class="mm" cx="100" cy="128" rx="34" ry="9" fill="#3b0764"/><path class="tooth" d="M84 121 L90 131 L96 121 Z M104 121 L110 131 L116 121 Z" fill="#fff"/></svg>';
+      function wave(){
+        box.innerHTML='';if(round>=R){done(score,round+' ארוחות','המפלץ שבע ומאושר!');return;}
+        var t=words[round%words.length],opts=E.shuffle([t].concat(E.distractors(s,t,s.skills.listening>1050?3:2,true))),locked=false,tries=0;
+        var ask=asks[round%asks.length].replace('{w}',t.en.toLowerCase());
+        box.appendChild(hud(score,null,'🍽️ '+(round+1)+'/'+R));
+        var m=h('button',{class:'monster',onclick:function(){say();}},h('div',{html:mon}),h('div',{class:'mbubble'},'🔊'));
+        box.appendChild(m);
+        var table=h('div',{class:'mtable'});
+        opts.forEach(function(o,i){var it=h('button',{class:'mfood pop-in',style:'animation-delay:'+(i*.1)+'s',html:EA.art(o.art,'',o.en)});
+          it.onclick=function(){if(locked)return;tries++;
+            if(o.id===t.id){locked=true;EA.sfx('pop');fly(it,m,function(){m.classList.add('chomp');EA.sfx('combo',3);UI.burst(m,16);V.speak('Yummy! Thank you!','en');score+=tries===1?15:8;rec(s,t,tries===1,'monster');setTimeout(function(){round++;wave();},1500);});}
+            else{EA.sfx('no');it.classList.add('nope');it.disabled=true;m.classList.remove('no');void m.offsetWidth;m.classList.add('no');V.speak('No, no! '+ask,'en');if(tries===1)rec(s,t,false,'monster');}};
+          table.appendChild(it);});
+        box.appendChild(table);
+        function say(){m.classList.add('open');V.speak(ask,'en',{slow:s.skills.listening<950,onEnd:function(){m.classList.remove('open');}});}
+        setTimeout(function(){if(first&&V.hasHe()){first=false;V.speak('המפלץ רעב! הקשיבו מה הוא רוצה ותנו לו','he',{onEnd:say});}else say();},450);
+      }
+      function fly(el,to,cb){var a=el.getBoundingClientRect(),b=to.getBoundingClientRect(),c=el.cloneNode(true);c.className='mfood flying';c.style.cssText='position:fixed;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px;z-index:50;transition:transform .6s cubic-bezier(.5,-0.4,.6,1),opacity .6s';document.body.appendChild(c);el.style.visibility='hidden';to.classList.add('open');
+        requestAnimationFrame(function(){c.style.transform='translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height*.62-a.top-a.height/2)+'px) scale(.2) rotate(200deg)';c.style.opacity='.2';});
+        setTimeout(function(){c.remove();to.classList.remove('open');cb();},620);}
+      wave();
+    }
     function meteor(){
       box.className='gamebox';box.style.background='linear-gradient(180deg,#070b1e,#10183d)';var words=gameWords(s,12,E.pre(s)),round=0,score=0,lives=3,R=8;
       function wave(){

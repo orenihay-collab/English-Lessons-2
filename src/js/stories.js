@@ -85,13 +85,16 @@ UI.screens.dialog=function(r,p){
     function bub(who,en,he){var me=who==='me';return h('div',{style:'align-self:'+(me?'flex-start':'flex-end')+';max-width:82%;padding:12px 16px;border-radius:18px;'+(me?'background:#1b1f4b;color:#fff':'background:#e0f2fe;color:#0c4a6e')},h('div',{class:'tiny',style:'opacity:.7'},me?s.nameHe:d.npcHe),h('div',{class:'en b',style:'text-align:left'},en),he?h('div',{class:'small',style:'opacity:.8'},he):null);}
     box.appendChild(chat);var area=h('div',{class:'mt'});box.appendChild(area);
     function step(){
-      var St=d.steps[i];chat.appendChild(bub('npc',St.npc,s.hebrewSupport!=='low'?St.npcHe:''));V.speak(St.npc,'en');
-      area.innerHTML='';area.appendChild(UI.instr('המשימה: '+St.goal,'Choose the best answer'));
-      var opts=E.shuffle(St.opts.map(function(o){return {en:o.en.replace('{name}',s.name),ok:o.ok};}));var locked=false,tries=0;
+      var St=d.steps[i];chat.appendChild(bub('npc',St.npc,s.hebrewSupport!=='low'?St.npcHe:''));if(!E.pre(s))V.speak(St.npc,'en');
+      area.innerHTML='';area.appendChild(UI.instr('המשימה: '+St.goal,'Choose the best answer',null,'👂 ➜ 💬 ➜ 👆'));var pre=E.pre(s);
+      var opts=E.shuffle(St.opts.map(function(o){return {en:o.en.replace('{name}',s.name),he:o.he,ok:o.ok};}));var locked=false,tries=0;
       var g=h('div',{class:'col'});
       opts.forEach(function(o){var b=h('button',{class:'choice',style:'flex-direction:row;justify-content:space-between'},h('span',{class:'en',style:'text-align:left'},o.en),h('span',{class:'spk en',onclick:function(e){e.stopPropagation();V.speak(o.en,'en');}},ic('vol')));
         b.onclick=function(){if(locked)return;tries++;if(o.ok){locked=true;b.classList.add('ok');if(tries===1)good++;EA.sfx('ok');chat.appendChild(bub('me',o.en));V.speak(o.en,'en');sayIt(o.en);}else{b.classList.add('no');b.disabled=true;EA.sfx('no');UI.toast('זה לא מתאים לשיחה — נסו תשובה אחרת');}};g.appendChild(b);});
       area.appendChild(g);
+      if(pre){Array.from(g.children).forEach(function(b,k){b.classList.add('dopt');b.style.setProperty('--c',['#f97316','#8b5cf6','#06b6d4','#22c55e'][k%4]);b.insertBefore(h('span',{class:'dnum'},['🦊','🐙','🐬','🐢'][k%4]),b.firstChild);if(opts[k].he)b.appendChild(h('span',{class:'dhe'},opts[k].he));});
+        function seq(k){if(locked||k>=opts.length||!document.body.contains(g)){Array.from(g.children).forEach(function(c){c.classList.remove('talk');});return;}Array.from(g.children).forEach(function(c){c.classList.remove('talk');});g.children[k].classList.add('talk');V.speak(opts[k].en,'en',{onEnd:function(){setTimeout(function(){seq(k+1);},500);}});}
+        V.speak(St.npc,'en',{onEnd:function(){setTimeout(function(){seq(0);},600);}});}
     }
     function sayIt(line){
       area.innerHTML='';var res=h('div',{class:'small'});

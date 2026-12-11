@@ -179,6 +179,7 @@ UI.screens.words=function(r,p){
   var s=UI.kid(),f=p.f==null?'all':p.f;
   UI.page(r,'words',function(w){
     var st=E.stats(s);
+    if(E.pre(s)){wordAlbum(w,s,st);return;}
     w.appendChild(h('h1',{},'המילים שלי'));
     w.appendChild(h('p',{class:'mute mt'},'כל מילה עוברת 5 שלבים. הפסים הצבעוניים מראים מה כבר הוכחת: זיהוי · שליפה לבד · שימוש במשפט חדש · זכירה אחרי שבוע.'));
     var tabs=[['all','הכל'],['1','פגשתי'],['2','מזהה'],['3','זוכר לבד'],['4','משתמש'],['5','שליטה מלאה'],['r','לרענון']];
@@ -196,6 +197,21 @@ UI.screens.words=function(r,p){
   });
 };
 
+/* sticker album: every word met is a big picture card; tap = hear it; stars = how well I know it */
+function wordAlbum(w,s,st){
+  var ids=Object.keys(s.words).filter(function(id){return s.words[id].st>0&&EA.WORD[id];}).sort(function(a,b){return s.words[b].st-s.words[a].st||s.words[b].last-s.words[a].last;});
+  w.appendChild(h('div',{class:'hsec'},h('span',{class:'hico sm'},'⭐'),h('b',{},ids.length),h('span',{class:'tiny mute'},' מילים באלבום')));
+  if(!ids.length){w.appendChild(h('div',{class:'card center col',style:'align-items:center'},h('div',{html:EA.navi('think')}),h('div',{style:'font-size:3rem'},'▶ ⭐')));return;}
+  var g=h('div',{class:'album'});
+  ids.forEach(function(id,i){var x=EA.WORD[id],ww=s.words[id];
+    var c=h('button',{class:'acard pop-in',style:'animation-delay:'+Math.min(i*.03,.6)+'s',onclick:function(){c.classList.remove('wig');void c.offsetWidth;c.classList.add('wig');V.speak(x.en,'en');}},
+      EA.hasArt(x.art)?h('span',{html:EA.art(x.art,'',x.en)}):h('b',{class:'en',style:'font-size:2rem'},x.en),
+      h('b',{class:'en aw'},x.en),
+      h('span',{class:'astars'},[1,2,3,4,5].map(function(k){return h('i',{class:k<=ww.st?'on':''},'★');})));
+    g.appendChild(c);});
+  w.appendChild(g);
+  if(st.review||st.due)w.appendChild(h('div',{class:'row center mt2'},h('button',{class:'hbig mission',style:'max-width:480px',onclick:function(){var rid=Object.keys(s.words).filter(function(id){var x=s.words[id];return x.review||(x.st&&x.due<=Date.now());});EA.Session.start({plan:E.plan(s,{only:rid,size:12}),title:'חזרה'});}},h('span',{class:'hico play'},'🔁'),h('span',{class:'hlbl'},'חוזרים על מילים'))));
+}
 /* ---------- JOURNEY: own progress only ---------- */
 UI.screens.journey=function(r){
   var s=UI.kid();
