@@ -84,9 +84,40 @@ UI.screens.picker=function(r){
 };
 
 /* ---------- HOME ---------- */
+/* Home for pre-readers: almost no text. Navi talks, one giant mission button, big picture tiles,
+ * and a sticker strip of the words already met (tap = hear). Every Hebrew label is spoken when a Hebrew voice exists. */
+function preHome(w,s){
+  var st=E.stats(s),done=!!s.missionDays[S.today()],day=E.dayNumber(s),plan=E.plan(s);
+  var en=done?'Great job, '+s.name+'!':'Hi '+s.name+'! Let\'s play!';
+  var he=done?'כל הכבוד '+s.nameHe+'! אפשר להמשיך לשחק.':'שלום '+s.nameHe+'! בוא נשחק!';
+  function talk(){navi.classList.remove('hop');void navi.offsetWidth;navi.classList.add('hop');V.speak(en,'en',{onEnd:function(){if(V.hasHe())setTimeout(function(){V.speak(he,'he');},250);}});}
+  function hear(label,go){return function(){EA.sfx('click');if(V.hasHe()){V.speak(label,'he',{onEnd:go});setTimeout(go,1400);}else go();};}
+  var navi=h('button',{class:'hnavi',title:'נאבי',onclick:talk},h('div',{html:EA.navi(done?'cheer':'idle')}));
+  w.appendChild(h('div',{class:'hhead pop-in'},navi,h('div',{class:'hbubble',onclick:talk},h('b',{class:'en'},en),h('span',{},he),h('span',{class:'tap'},'🔊'))));
+  if(EA.Placement&&EA.Placement.needed(s))
+    w.appendChild(h('button',{class:'hbig place pop-in',onclick:hear('הרפתקת פתיחה',function(){UI.go('placement');})},h('span',{class:'hico'},'🧭'),h('span',{class:'hlbl'},'הרפתקת פתיחה'),h('span',{class:'hgo'},'▶')));
+  var once=false,start=function(){if(once)return;once=true;EA.Session.start({plan:plan,title:done?'סבב בונוס':'משימת היום · יום '+day,mission:!done});};
+  var dots=h('div',{class:'hdots'});for(var i=0;i<Math.min(plan.length,12);i++)dots.appendChild(h('i',{class:done?'on':''}));
+  w.appendChild(h('button',{class:'hbig mission pop-in',style:'animation-delay:.08s',onclick:hear(done?'עוד סבב':'משימת היום',start)},
+    h('span',{class:'hico play'},done?'🔁':'▶'),
+    h('span',{class:'col',style:'gap:6px;align-items:flex-start'},h('span',{class:'hlbl'},done?'עוד סבב!':'משימת היום'),dots),
+    h('span',{class:'hday'},h('b',{},day),h('small',{},'/90'))));
+  var T=[['play','🎈','משחקים','#38bdf8'],['read','📖','סיפורים','#f59e0b'],['talk','💬','שיחות','#14b8a6'],['words','⭐','המילים שלי','#a855f7']];
+  w.appendChild(h('div',{class:'htiles'},T.map(function(t,i){return h('button',{class:'htile pop-in',style:'--c:'+t[3]+';animation-delay:'+(.15+i*.07)+'s',onclick:hear(t[2],function(){UI.go(t[0]);})},h('span',{class:'hico'},t[1]),h('span',{class:'hlbl'},t[2]));})));
+  /* sticker strip: words I have met */
+  var met=Object.keys(s.words).filter(function(id){var x=s.words[id];return x.st>0&&EA.WORD[id]&&EA.hasArt(EA.WORD[id].art);}).sort(function(a,b){return s.words[b].last-s.words[a].last;});
+  var strip=h('div',{class:'stickers'});
+  met.slice(0,14).forEach(function(id,i){var wd=EA.WORD[id],x=s.words[id];strip.appendChild(h('button',{class:'sticker pop-in',title:wd.en,style:'animation-delay:'+(.3+i*.04)+'s',onclick:function(e){var b=e.currentTarget;b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');V.speak(wd.en,'en');}},h('span',{html:EA.art(wd.art,'',wd.en)}),h('i',{class:'lvl',style:'background:'+E.STAGES[x.st].c})));});
+  if(!met.length)strip.appendChild(h('div',{class:'stick-empty'},'⭐ ⭐ ⭐'));
+  w.appendChild(h('div',{class:'hsec'},h('span',{class:'hico sm'},'🏅'),h('b',{},st.introduced),h('span',{class:'tiny mute'},' מילים')));
+  w.appendChild(strip);
+  /* world map stays — it is visual */
+  setTimeout(talk,500);
+}
 UI.screens.home=function(r){
   var s=UI.kid();if(!s){UI.go('picker');return;}
   UI.page(r,'home',function(w){
+    if(E.pre(s)){preHome(w,s);homeMap(w,s);return;}
     var st=E.stats(s),done=!!s.missionDays[S.today()],day=E.dayNumber(s);
     var greetEn=done?'Great job today, '+s.name+'! You can keep playing.':st.due?'Hi '+s.name+'! '+st.due+' words are ready to practice.':'Hi '+s.name+'! New words are waiting for you.';
     var greetHe=done?'כל הכבוד, '+s.nameHe+'! המשימה של היום הושלמה. אפשר להמשיך לשחק.':st.due?'שלום '+s.nameHe+'! '+st.due+' מילים מחכות לחזרה, ויש גם מילים חדשות.':'שלום '+s.nameHe+'! מילים חדשות מחכות לך במסע.';
@@ -102,8 +133,12 @@ UI.screens.home=function(r){
       h('p',{class:'tiny dim'},'מילה בשליטה מלאה רק אחרי שזיהית, זכרת לבד, השתמשת במשפט חדש — וזכרת שוב אחרי שבוע.'));
     if(EA.Placement&&EA.Placement.needed(s))w.appendChild(h('button',{class:'tile mb',style:'flex-direction:row;align-items:center;gap:14px;width:100%;border:2px solid #fbbf24',onclick:function(){EA.sfx('open');UI.go('placement');}},h('div',{html:EA.navi('think')}),h('div',{class:'col grow',style:'text-align:right'},h('b',{style:'font-size:1.2rem'},'הרפתקת פתיחה — 3 דקות'),h('span',{class:'small mute'},'כמה אתגרים קצרים כדי שהמסע יתאים בדיוק לך. בלי ציונים.')),h('span',{class:'btn warm'},ic('play'),'מתחילים')));
     w.appendChild(h('div',{class:'hero'},mission,side));
-    /* world map */
-    w.appendChild(h('div',{class:'row between mt2 mb'},h('h2',{},'מפת העולמות'),h('span',{class:'small mute'},'בחרו אי לתרגול ממוקד')));
+    homeMap(w,s,true);
+    QUICKTILES(w);
+  });
+};
+function homeMap(w,s,full){
+    w.appendChild(h('div',{class:'row between mt2 mb'},h('h2',{},full?'מפת העולמות':'🗺️'),full?h('span',{class:'small mute'},'בחרו אי לתרגול ממוקד'):null));
     var map=h('div',{class:'map'});
     map.innerHTML='<svg class="sea" viewBox="0 0 160 90" preserveAspectRatio="none"><defs><radialGradient id="sg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1d6fa5"/><stop offset="1" stop-color="#0a2a4f"/></radialGradient></defs><rect width="160" height="90" fill="url(#sg)"/>'+
       [[32,27,22,14],[80,22,20,13],[128,29,21,14],[35,63,21,13],[83,65,22,14],[130,63,21,14]].map(function(v,i){return '<ellipse cx="'+v[0]+'" cy="'+(v[1]+3)+'" rx="'+(v[2]+3)+'" ry="'+(v[3]+3)+'" fill="#7dd3fc" opacity=".25"/><ellipse cx="'+v[0]+'" cy="'+v[1]+'" rx="'+v[2]+'" ry="'+v[3]+'" fill="#fde68a"/><ellipse cx="'+v[0]+'" cy="'+(v[1]-2)+'" rx="'+(v[2]-5)+'" ry="'+(v[3]-4)+'" fill="'+['#86efac','#4ade80','#fdba74','#93c5fd','#c4b5fd','#5eead4'][i]+'"/>';}).join('')+
@@ -114,10 +149,10 @@ UI.screens.home=function(r){
         h('div',{class:'ring',style:'--p:'+pr.pct+';--c:'+wd.c},h('i',{style:'background:#fff'},h('span',{html:EA.art(wd.art,'',wd.en).replace('<svg','<svg style="width:32px;height:32px"')}))),
         h('div',{class:'lbl'},h('b',{class:'en'},wd.en),h('span',{},wd.he+' · '+pr.recall+'/'+pr.n))));});
     w.appendChild(map);
-    /* quick tiles */
+}
+var QUICKTILES=function(w){
     var tiles=[['play','ארקייד משחקים','בלונים, קלפי זיכרון ורכבת מילים','game','#f59e0b'],['read','סיפורים','קריאה עם הקראה מלאה','book','#3b82f6'],['talk','שיחות אמיתיות','מזמינים, מכירים חברים, טסים','chat','#14b8a6'],['words','המילים שלי','כל מילה והשלב שלה','words','#a855f7']];
     w.appendChild(h('div',{class:'grid g4 mt2'},tiles.map(function(t){return h('button',{class:'tile',onclick:function(){EA.sfx('click');UI.go(t[0]);}},h('div',{class:'ti',style:'background:'+t[4]+'26;color:'+t[4]},ic(t[3])),h('b',{},t[1]),h('span',{class:'small mute'},t[2]));})));
-  });
 };
 
 /* ---------- WORLD ---------- */

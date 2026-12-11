@@ -255,3 +255,41 @@ body.pre .btn.big{font-size:1.45rem;padding:18px 34px;border-radius:24px}
 @keyframes talk{from{transform:scale(1)}to{transform:scale(1.12)}}
 @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.06)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.ear.huge,.cue,.choices>.choice,.pop-in{animation:none}}
+
+/* ===== Pre-reader home ===== */
+.hhead{display:flex;align-items:center;gap:16px;margin:6px 0 18px}
+.hnavi{flex:none;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ede9fe,#a78bfa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(139,92,246,.45);animation:float 3.2s ease-in-out infinite}
+.hnavi svg{width:100px;height:100px}
+.hnavi.hop{animation:hop .6s var(--spring)}
+.hbubble{position:relative;flex:1;background:#fff;color:#1b1f4b;border-radius:28px;padding:16px 20px 16px 56px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh2);cursor:pointer}
+.hbubble::before{content:'';position:absolute;inset-inline-start:-12px;top:40%;border:12px solid transparent;border-inline-end-color:#fff;border-inline-start:0}
+.hbubble .en{font-size:1.7rem;direction:ltr;text-align:left}
+.hbubble span{font-size:1.2rem}
+.hbubble .tap{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.8rem}
+.hbig{width:100%;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:32px;color:#fff;margin-bottom:16px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 34px rgba(0,0,0,.25);transition:transform .15s var(--spring)}
+.hbig:hover{transform:translateY(-3px) scale(1.01)}.hbig:active{transform:translateY(4px)}
+.hbig.mission{background:linear-gradient(135deg,#f59e0b,#f97316 55%,#ef4444);min-height:150px}
+.hbig.place{background:linear-gradient(135deg,#10b981,#0ea5e9)}
+.hbig .hico{font-size:3.4rem;line-height:1}
+.hbig .hico.play{width:104px;height:104px;border-radius:50%;background:#fff;color:#f97316;display:grid;place-items:center;font-size:3.2rem;animation:breathe 2.2s ease-in-out infinite;flex:none}
+.hbig .hlbl{font-size:2.1rem;font-weight:800}
+.hbig .hgo{margin-inline-start:auto;font-size:2.2rem}
+.hday{direction:ltr;margin-inline-start:auto;display:flex;align-items:baseline;gap:2px;background:rgba(255,255,255,.22);padding:10px 16px;border-radius:20px}
+.hday b{font-size:2.4rem}.hday small{font-size:1rem;opacity:.85}
+.hdots{display:flex;gap:6px;flex-wrap:wrap}
+.hdots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.35)}.hdots i.on{background:#fff}
+.htiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:640px){.htiles{grid-template-columns:repeat(2,1fr)}}
+.htile{background:#fff;border-radius:30px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;border-bottom:8px solid var(--c);box-shadow:var(--sh2);transition:transform .15s var(--spring)}
+.htile:hover{transform:translateY(-5px) rotate(-1deg)}.htile:active{transform:scale(.95)}
+.htile .hico{font-size:3.6rem;line-height:1.1}
+.htile .hlbl{font-size:1.3rem;font-weight:800;color:#1b1f4b}
+.hsec{display:flex;align-items:center;gap:8px;margin:22px 0 8px;font-size:1.6rem}
+.hico.sm{font-size:2rem}
+.stickers{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px}
+.sticker{position:relative;flex:none;width:86px;height:86px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh2);border:3px solid #fff}
+.sticker svg{width:66px;height:66px}
+.sticker .lvl{position:absolute;bottom:-4px;inset-inline-end:-4px;width:20px;height:20px;border-radius:50%;border:3px solid #fff}
+.sticker.wig{animation:wiggle .6s var(--spring)}
+.stick-empty{font-size:2rem;opacity:.4;padding:12px}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-22px) rotate(-6deg)}70%{transform:translateY(0) rotate(3deg)}100%{transform:none}}
