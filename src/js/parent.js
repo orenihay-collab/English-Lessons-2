@@ -87,7 +87,7 @@ function privacy(b,s){
       h('button',{class:'btn',style:'background:#0f172a;color:#fff',onclick:function(){var a=h('a',{href:URL.createObjectURL(new Blob([S.exportChild(s.id)],{type:'application/json'})),download:'english-adventure-'+s.id+'-'+S.today()+'.json'});document.body.appendChild(a);a.click();a.remove();}},ic('download'),'ייצוא כל הנתונים (JSON)'),
       h('button',{class:'btn danger',onclick:function(){var t=prompt('מחיקה מלאה ובלתי הפיכה של כל הנתונים של '+s.nameHe+' (גם בגיליון). להקליד את השם "'+s.nameHe+'" לאישור:');if(t===s.nameHe){S.deleteChild(s.id);UI.toast('הנתונים של '+s.nameHe+' נמחקו');Parent.open(s.id,'privacy');}else if(t!=null)UI.toast('המחיקה בוטלה');}},ic('trash'),'מחיקת כל הנתונים של '+s.nameHe),
       h('hr',{style:'border:0;border-top:1px solid #e2e8f0;margin:6px 0'}),
-      h('p',{class:'tiny dim'},'סנכרון: '+(S.gas?({synced:'מסונכרן ל-Google Sheets',syncing:'מסנכרן...',error:'שגיאת סנכרון — הנתונים שמורים במכשיר',local:'מקומי'}[S.syncState]||S.syncState):'מצב מקומי (ללא Google Sheets)')))));
+      h('p',{class:'tiny dim'},'גרסה '+(window.EA_BUILD||'')),h('p',{class:'tiny dim'},'סנכרון: '+(S.gas?({synced:'מסונכרן ל-Google Sheets',syncing:'מסנכרן...',error:'שגיאת סנכרון — הנתונים שמורים במכשיר',local:'מקומי'}[S.syncState]||S.syncState):'מצב מקומי (ללא Google Sheets)')))));
 }
 function install(b){
   b.appendChild(h('div',{class:'card',style:'max-width:860px'},h('h3',{},'התקנה ב-Google Sheets (Apps Script)'),

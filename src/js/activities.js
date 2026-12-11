@@ -62,7 +62,7 @@ Sess.start=function(o){
       },
       feedback:function(ok,extra,allowRetry){
         var w=t.w,box=h('div',{class:'fb '+(ok?'ok':'no')},
-          h('div',{class:'grow'},h('b',{},ok?'נכון!':'התשובה הנכונה:'),' ',h('span',{class:'en b',style:'font-size:1.15em'},w.en),' = ',h('b',{},w.he),
+          h('div',{class:'grow'},h('b',{},ok?'נכון!':'התשובה הנכונה:'),' ',h('span',{class:'en b',style:'font-size:1.15em'},w.en),' = ',h('b',{},UI.he(w)),
             h('div',{class:'en small',style:'text-align:left;color:#334155;margin-top:4px'},w.ex),s.hebrewSupport!=='low'?h('div',{class:'small mute'},w.exHe):null,extra||null),
           h('div',{class:'row',style:'gap:6px'},UI.spk(w.en,'en','מילה'),UI.spk(w.ex,'en','משפט'),h('button',{class:'btn '+(ok?'go':'pri'),id:'nextBtn',onclick:go},st.i+1>=st.tasks.length?'לסיכום':'הלאה',ic('back'))));
         stage.appendChild(box);
@@ -126,7 +126,7 @@ A.discover=function(api){
   function playSentence(slow){V.speak(w.ex,'en',{slow:slow,onWord:function(i){Array.from(kar.children).forEach(function(c,j){c.classList.toggle('hl',j===i);});},onEnd:function(){Array.from(kar.children).forEach(function(c){c.classList.remove('hl');});}});}
   st.appendChild(h('div',{class:'grid g2 st',style:'align-items:center'},
     h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,170,'alive'):h('div',{class:'word-big',style:'font-size:5rem;opacity:.25'},w.en[0].toUpperCase()),hearBtns(api)),
-    h('div',{class:'col'},h('div',{class:'word-big',style:'text-align:left'},w.en),h('div',{class:'row between'},h('b',{style:'font-size:1.6rem'},w.he),V.hasHe()?UI.spk(w.he,'he'):null),
+    h('div',{class:'col'},h('div',{class:'word-big',style:'text-align:left'},w.en),h('div',{class:'row between'},h('b',{style:'font-size:1.6rem'},UI.he(w)),V.hasHe()?UI.spk(UI.he(w),'he'):null),
       h('div',{style:'padding:14px;border-radius:16px;background:#f8fafc;border:1px solid #e2e8f0'},kar,s.hebrewSupport!=='low'?h('p',{class:'mute small mt'},w.exHe):null,
         h('div',{class:'row mt',style:'gap:6px'},h('button',{class:'btn lite sm',onclick:function(){playSentence(false);}},ic('play'),'הקרא משפט'),h('button',{class:'btn lite sm',onclick:function(){playSentence(true);}},ic('snail'),'לאט'))))));
   var echo=h('div',{class:'mt'});st.appendChild(echo);
@@ -173,7 +173,7 @@ A.meaning=function(api){
 A.reverse=function(api){
   var w=api.word,s=api.s,n=E.nChoices(s,w,'reverse');
   api.stage.appendChild(UI.instr('איך אומרים באנגלית?','How do you say it in English?'));
-  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,110):null,h('b',{style:'font-size:2rem'},w.he),V.hasHe()?UI.spk(w.he,'he'):null));
+  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,110):null,h('b',{style:'font-size:2rem'},UI.he(w)),V.hasHe()?UI.spk(UI.he(w),'he'):null));
   var items=E.shuffle([w].concat(E.distractors(s,w,n-1)));
   api.stage.appendChild(choiceGrid(api,items,function(x){return [h('span',{class:'en hw'},x.en)];},function(x){return x.id===w.id;}));
 };
@@ -194,7 +194,7 @@ A.tiles=function(api){
   var pool=E.shuffle(letters.concat(E.shuffle('aeioustrnlmdcp'.split('').filter(function(c){return target.indexOf(c)<0;})).slice(0,extra)));
   var filled=[],hints=0,checked=false;
   api.stage.appendChild(UI.instr('בנו את המילה באנגלית מהזיכרון','Spell the word from memory'));
-  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,120,'alive'):null,h('b',{style:'font-size:1.8rem'},w.he)));
+  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,120,'alive'):null,h('b',{style:'font-size:1.8rem'},UI.he(w))));
   var slots=h('div',{class:'slots mt'}),tiles=h('div',{class:'tiles mt'});
   function draw(){slots.innerHTML='';letters.forEach(function(c,i){var f=filled[i];slots.appendChild(c===' '?h('div',{class:'slot sp'}):h('button',{class:'slot'+(f?' f':''),onclick:function(){if(checked||!f||f.lock)return;f.btn.classList.remove('used');filled[i]=null;draw();}},f?f.ch:''));});}
   pool.forEach(function(c){if(c===' ')return;var b=h('button',{class:'ltile'},c);b.onclick=function(){if(checked)return;var i=filled.findIndex(function(f,k){return !f&&letters[k]!==' ';});if(i<0)for(i=0;i<letters.length;i++){if(!filled[i]&&letters[i]!==' ')break;}if(i>=letters.length)return;EA.sfx('tap');filled[i]={ch:c,btn:b};b.classList.add('used');draw();check();};tiles.appendChild(b);});
@@ -212,7 +212,7 @@ A.tiles=function(api){
 A.type=function(api){
   var w=api.word,hints=0,done=false;
   api.stage.appendChild(UI.instr('כתבו באנגלית מהזיכרון','Type the English word'));
-  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,120,'alive'):null,h('b',{style:'font-size:1.8rem'},w.he)));
+  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,120,'alive'):null,h('b',{style:'font-size:1.8rem'},UI.he(w))));
   var inp=h('input',{class:'tinput',autocomplete:'off',autocapitalize:'off',spellcheck:'false',placeholder:'...'});
   var hintEl=h('div',{class:'small mute center',style:'min-height:22px;direction:ltr'});
   function submit(){if(done)return;var a=norm(inp.value),t=norm(w.en);if(!a)return;done=true;var d=lev(a,t),ok=a===t,almost=!ok&&t.length>=5&&d===1;
@@ -229,7 +229,7 @@ A.type=function(api){
 A.speak=function(api){
   var w=api.word,s=api.s,hints=0,tries=0,done=false,stop=null;
   api.stage.appendChild(UI.instr('איך אומרים את זה באנגלית? אמרו בקול!','Say it in English!'));
-  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,120,'alive'):null,h('b',{style:'font-size:1.8rem'},w.he)));
+  api.stage.appendChild(h('div',{class:'col center',style:'align-items:center'},EA.hasArt(w.art)?art(w,120,'alive'):null,h('b',{style:'font-size:1.8rem'},UI.he(w))));
   var res=h('div',{class:'small center',style:'min-height:44px'});var mic=h('button',{class:'mic'},ic('mic'));
   mic.onclick=function(){if(done)return;if(stop){stop();stop=null;mic.classList.remove('on');return;}mic.classList.add('on');res.textContent='מקשיבים... דברו עכשיו';
     stop=V.listen(w.en,function(t,sc){mic.classList.remove('on');stop=null;tries++;
@@ -248,7 +248,7 @@ A.cloze=function(api){
   var parts=sent.split(re);
   api.stage.appendChild(UI.instr('איזו מילה משלימה את המשפט החדש?','Which word completes the sentence?'));
   var blank=h('span',{style:'display:inline-block;min-width:110px;border-bottom:4px solid #6366f1;text-align:center;color:#4338ca'},'?');
-  api.stage.appendChild(h('div',{class:'row center',style:'gap:10px;margin-bottom:8px'},EA.hasArt(w.art)?art(w,64):null,h('span',{class:'mute small'},'המשפט מדבר על: '),h('b',{style:'font-size:1.2rem'},w.he)));
+  api.stage.appendChild(h('div',{class:'row center',style:'gap:10px;margin-bottom:8px'},EA.hasArt(w.art)?art(w,64):null,h('span',{class:'mute small'},'המשפט מדבר על: '),h('b',{style:'font-size:1.2rem'},UI.he(w))));
   api.stage.appendChild(h('div',{class:'karaoke',style:'font-size:1.6rem;text-align:center;padding:18px;background:#f8fafc;border-radius:18px'},parts[0],blank,parts[1]||''));
   api.stage.appendChild(h('div',{class:'row center mt'},h('button',{class:'btn lite sm',onclick:function(){V.speak(sent.replace(re,'hmm'),'en');}},ic('vol'),'השמע את המשפט')));
   var pool=EA.VOCAB.filter(function(x){return x.pos===w.pos&&x.id!==w.id&&x.cat===w.cat;});if(pool.length<3)pool=pool.concat(EA.VOCAB.filter(function(x){return x.pos===w.pos&&x.id!==w.id&&x.cat!==w.cat;}));

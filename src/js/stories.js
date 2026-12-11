@@ -11,10 +11,11 @@ UI.screens.read=function(r){
   UI.page(r,'read',function(w){
     w.appendChild(h('h1',{},'סיפורים'));w.appendChild(h('p',{class:'mute mt'},'כל משפט מוקרא באנגלית — אפשר ללחוץ על כל מילה מסומנת כדי לשמוע ולראות תרגום.'));
     var g=h('div',{class:'grid g3 mt2'});
-    EA.STORIES.forEach(function(st){var wd=EA.WORLDS.find(function(x){return x.id===st.world;}),done=s.stories[st.id];
+    var KIND={adventure:'הרפתקה',reading:'קטע קריאה'};
+    EA.STORIES.slice().sort(function(a,b){return (a.level||1)-(b.level||1);}).forEach(function(st){var wd=EA.WORLDS.find(function(x){return x.id===st.world;}),done=s.stories[st.id];
       g.appendChild(h('button',{class:'tile',onclick:function(){EA.sfx('open');UI.go('story',{id:st.id});}},
-        h('div',{class:'row between'},h('span',{html:EA.art(wd.art,'',wd.en).replace('<svg','<svg style="width:52px;height:52px"')}),done!=null?h('span',{class:'pill',style:'color:#86efac'},ic('check'),done+'/3'):h('span',{class:'pill'},'רמה '+st.level)),
-        h('b',{style:'font-size:1.15rem'},st.he),h('span',{class:'en small mute',style:'text-align:left'},st.en),h('span',{class:'small mute'},st.lines.length+' משפטים · '+st.q.length+' שאלות')));});
+        h('div',{class:'row between'},h('span',{html:EA.art(wd.art,'',wd.en).replace('<svg','<svg style="width:52px;height:52px"')}),done!=null?h('span',{class:'pill',style:'color:#86efac'},ic('check'),done+'/'+(st.q.length||1)):h('span',{class:'pill'},(KIND[st.kind]?KIND[st.kind]+' · ':'')+'רמה '+st.level+(st.cefr?' · '+st.cefr:''))),
+        h('b',{style:'font-size:1.15rem'},st.he),h('span',{class:'en small mute',style:'text-align:left'},st.en),h('span',{class:'small mute'},st.lines.length+(st.kind==='reading'?' פסקאות · ':' משפטים · ')+st.q.length+' שאלות')));});
     w.appendChild(g);
   });
 };
@@ -26,30 +27,36 @@ UI.screens.story=function(r,p){
     function page(){
       box.innerHTML='';var L=st.lines[i];
       box.appendChild(UI.instr('קראו והקשיבו · משפט '+(i+1)+' מתוך '+st.lines.length,st.en,h('button',{class:'spk',onclick:function(){showHe=!showHe;page();}},showHe?'הסתר עברית':'הצג עברית')));
-      var k=karaoke(L.en,function(wd){info.innerHTML='';info.appendChild(h('span',{},h('b',{class:'en'},wd.en),' = ',h('b',{},wd.he)));});
+      var k=karaoke(L.en,function(wd){info.innerHTML='';info.appendChild(h('span',{},h('b',{class:'en'},wd.en),' = ',h('b',{},UI.he(wd))));});
       box.appendChild(h('div',{style:'padding:20px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0'},k,showHe?h('p',{class:'mute mt'},L.he):null,info));
+      var chosen=!L.choices;
+      if(L.choices){var cbox=h('div',{class:'choices mt'});L.choices.forEach(function(c){var b=h('button',{class:'choice'},h('span',{class:'en hw'},c.en),showHe&&c.he?h('span',{class:'small mute'},c.he):null);b.onclick=function(){EA.sfx('ok');chosen=true;cbox.innerHTML='';var rk=karaoke(c.reEn||c.en);cbox.appendChild(h('div',{style:'padding:16px;border-radius:16px;background:#ecfdf5;border:1px solid #a7f3d0'},rk,showHe&&c.reHe?h('p',{class:'small mt'},c.reHe):null));play(rk,c.reEn||c.en);if(nextBtn)nextBtn.disabled=false;};cbox.appendChild(b);});box.appendChild(cbox);}
+      var nextBtn;
       box.appendChild(h('div',{class:'row wrapf mt',style:'gap:8px'},h('button',{class:'btn pri',onclick:function(){play(k,L.en);}},ic('play'),'הקרא'),h('button',{class:'btn lite',onclick:function(){play(k,L.en,true);}},ic('snail'),'לאט'),
         E.canSpeak(s)?h('button',{class:'btn lite',onclick:function(){var b=this;b.disabled=true;info.textContent='מקשיבים — קראו את המשפט בקול...';V.listen(L.en,function(t,sc){b.disabled=false;info.innerHTML=sc>=65?'<b style="color:#15803d">קריאה נהדרת! '+sc+'%</b>':'שמעתי '+sc+'% מהמשפט — נסו שוב, לאט וברור.';if(sc>=65){EA.sfx('ok');s.counters.speaks=(s.counters.speaks||0)+1;S.save(s.id);}},function(){b.disabled=false;info.textContent='המיקרופון לא זמין כרגע.';});}},ic('mic'),'אני קורא בקול'):null,
         h('div',{class:'grow'}),
         i>0?h('button',{class:'btn lite',onclick:function(){i--;page();}},'הקודם'):null,
-        h('button',{class:'btn go',onclick:function(){i++;if(i<st.lines.length)page();else quiz();}},i+1<st.lines.length?'הבא':'לשאלות',ic('back'))));
+        (nextBtn=h('button',{class:'btn go',onclick:function(){i++;if(i<st.lines.length)page();else quiz();}},i+1<st.lines.length?'הבא':(st.q.length?'לשאלות':'סיום'),ic('back')))));
+      if(!chosen)nextBtn.disabled=true;
       setTimeout(function(){play(k,L.en);},250);
     }
     function quiz(){
       var qi=0,score=0;
+      if(!st.q.length){end();return;}
       function q(){
         box.innerHTML='';var Q=st.q[qi];
         box.appendChild(UI.instr(Q.he,Q.en));
         var g=h('div',{class:'choices'}),locked=false;
         Q.a.map(function(t,j){return {t:t,j:j};}).forEach(function(o){var b=h('button',{class:'choice'},h('span',{class:'en hw'},o.t));b.onclick=function(){if(locked)return;locked=true;var ok=o.j===Q.ok;if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)g.children[Q.ok].classList.add('ok');EA.sfx(ok?'ok':'no');V.speak(Q.a[Q.ok],'en');
-          setTimeout(function(){qi++;if(qi<st.q.length)q();else end();},1300);};g.appendChild(b);});
+          if(!ok&&Q.why)box.appendChild(h('p',{class:'small mt',style:'padding:10px 14px;border-radius:12px;background:#fef3c7'},Q.why));
+          setTimeout(function(){qi++;if(qi<st.q.length)q();else end();},!ok&&Q.why?2600:1300);};g.appendChild(b);});
         box.appendChild(g);setTimeout(function(){V.speak(Q.en,'en');},200);
       }
       function end(){
         var prev=s.stories[st.id];s.stories[st.id]=Math.max(prev||0,score);
-        st.words.forEach(function(id){var wd=EA.WORD[id];if(wd&&E.ws(s,id)&&E.ws(s,id).st>0)E.record(s,wd,'story',{ok:score>=2});});
+        st.words.forEach(function(id){var wd=EA.WORD[id];if(wd&&E.ws(s,id)&&E.ws(s,id).st>0)E.record(s,wd,'story',{ok:score>=Math.ceil(st.q.length*0.6)});});
         s.xp+=score*8;E.checkBadges(s);S.save(s.id);EA.sfx('win');UI.confetti();
-        box.innerHTML='';box.appendChild(h('div',{class:'col center',style:'align-items:center'},h('div',{html:EA.navi('cheer')}),h('h1',{style:'color:#1b1f4b'},'סיימת את הסיפור!'),h('p',{},'ענית נכון על '+score+' מתוך '+st.q.length+' שאלות'),
+        box.innerHTML='';box.appendChild(h('div',{class:'col center',style:'align-items:center'},h('div',{html:EA.navi('cheer')}),h('h1',{style:'color:#1b1f4b'},'סיימת את הסיפור!'),h('p',{},st.q.length?'ענית נכון על '+score+' מתוך '+st.q.length+' שאלות':'כל הכבוד על הקריאה!'),
           h('div',{class:'row'},h('button',{class:'btn go',onclick:function(){UI.go('read');}},'לסיפור הבא'),h('button',{class:'btn lite',onclick:function(){i=0;page();}},ic('refresh'),'לקרוא שוב'))));
       }
       q();

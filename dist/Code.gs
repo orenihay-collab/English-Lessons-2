@@ -1,3 +1,4 @@
+// English Adventure v3.0.4 · build 20261211T1711
 /**
  * ============================================================================
  * ENGLISH ADVENTURE 3.0 — Google Apps Script backend (Code.gs)
@@ -12,7 +13,7 @@
  *  - Concurrency: LockService on all writes; batch reads/writes only.
  * ============================================================================
  */
-var API_VERSION = '3.0.0';
+var API_VERSION = '3.0.4';
 var CHUNK = 45000; // safe below the 50,000-char cell limit
 var CHILD_IDS = ['alon', 'eitan'];
 var SCHEMAS = {

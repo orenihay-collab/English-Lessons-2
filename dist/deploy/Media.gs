@@ -1,3 +1,4 @@
+// English Adventure v3.0.4 · build 20261211T1711
 /**
  * ============================================================================
  * ENGLISH ADVENTURE 3.0 — Media registry & Google Drive asset helper (Media.gs)
