@@ -1,0 +1,6 @@
+{
+  "name": "English Adventure",
+  "description": "Personalized bilingual English learning adventure platform for Alon and Eitan with adaptive spaced repetition, living game worlds, interactive stories, parent analytics, and Google Sheets Apps Script deployment kit.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

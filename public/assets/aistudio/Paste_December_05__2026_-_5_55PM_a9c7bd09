@@ -1,0 +1,1643 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# ENGLISH ADVENTURE
+## AI-Powered Personalized English Learning Platform for Children
+
+**Version:** 1.0  
+**Product status:** Greenfield Project  
+**Primary users:** Alon (Grade 4), Eitan (Grade 2)  
+**Primary language:** Hebrew  
+**Learning language:** English  
+**Platform:** Responsive Web Application + Android APK  
+**Backend:** Google Apps Script (GAS)  
+**Database:** Google Sheets  
+**Media:** Google Drive / optimized media assets  
+**Design target:** Premium 8K-ready visual experience  
+**Architecture principle:** Data-driven, modular, scalable, maintainable.
+
+---
+
+# PART 1 – PRODUCT VISION
+
+## 1.1 The mission
+
+Build an exceptionally high-quality personalized English-learning platform for two Israeli children who are beginning their English-learning journey.
+
+The platform must not behave like a traditional school workbook.
+
+It must function as a personal English-learning environment that:
+
+1. Knows each child independently.
+2. Remembers every word the child has encountered.
+3. Understands which words the child actually knows.
+4. Identifies weaknesses and learning gaps.
+5. Automatically adapts difficulty.
+6. Reintroduces forgotten words at the right time.
+7. Develops practical English communication skills.
+8. Encourages curiosity, independence and confidence.
+9. Provides measurable long-term progress.
+10. Grows with the children over several years.
+
+The ultimate goal is not to complete lessons.
+
+The ultimate goal is to develop children who can use English confidently in real life.
+
+## 1.2 Product philosophy
+
+Five non-negotiable principles:
+
+**1. Learning before gamification**
+
+Games must reinforce genuine learning. Points and animations cannot replace educational value.
+
+**2. Personalization before standardization**
+
+Alon and Eitan have separate learning profiles, progress, difficulty levels and learning histories.
+
+**3. Understanding before memorization**
+
+Recognizing the translation of a word is not sufficient. The system must test recognition, pronunciation, recall and practical use.
+
+**4. Confidence before pressure**
+
+Mistakes are normal. Never shame children, display negative comparisons or create stressful countdowns.
+
+**5. Long-term memory before short-term performance**
+
+The system must measure whether a child remembers and uses language after several days and weeks.
+
+---
+
+# PART 2 – TARGET USERS
+
+## 2.1 User profiles
+
+### Alon – Grade 4
+
+Learning profile:
+- Independent learner.
+- Needs meaningful challenges.
+- Should receive age-appropriate content.
+- Can progress faster when mastery is demonstrated.
+- Needs opportunities to apply English in real situations.
+
+### Eitan – Grade 2
+
+Learning profile:
+- Early-stage English learner.
+- Needs clear instructions.
+- Needs visual and auditory support.
+- Benefits from short, varied learning activities.
+- Needs a strong foundation in letters, sounds and everyday vocabulary.
+
+IMPORTANT:
+
+These are initial product assumptions, not permanent labels.
+
+The platform must assess each child individually and continuously adjust the experience based on actual performance.
+
+Neither child's learning level should be determined solely by school grade.
+
+## 2.2 Independent profiles
+
+Each child must have:
+
+- Unique user ID.
+- Personal avatar.
+- Personal learning map.
+- Individual vocabulary database.
+- Individual review schedule.
+- Individual achievements.
+- Individual learning statistics.
+- Individual strengths and weaknesses.
+- Personal preferences.
+- Independent learning history.
+
+The parent must be able to switch between profiles.
+
+Never mix learning records between children.
+
+---
+
+# PART 3 – EDUCATIONAL FRAMEWORK
+
+## 3.1 Learning standards
+
+Use the Common European Framework of Reference for Languages (CEFR) as a long-term reference.
+
+Initial learning targets:
+
+- Pre-A1: Recognizing basic words and expressions.
+- A1: Understanding and using familiar everyday expressions.
+- A2: Handling simple everyday communication.
+- B1: Understanding and producing connected language in familiar contexts.
+
+The system must not claim CEFR certification.
+
+It should use CEFR descriptors as curriculum-planning references and assess skills separately.
+
+## 3.2 Five core learning pillars
+
+### A. Vocabulary
+
+The most important initial learning pillar.
+
+Every vocabulary item must contain:
+
+- Unique word ID.
+- English word.
+- Hebrew translation.
+- English pronunciation.
+- Audio file.
+- Phonetic transcription where appropriate.
+- Image or illustration.
+- Word category.
+- Difficulty level.
+- Example sentence.
+- Hebrew sentence translation.
+- Related words.
+- Opposites where applicable.
+- Plural form where applicable.
+- Relevant grammatical information.
+- Learning topic.
+- Common mistakes.
+- Review schedule.
+- Mastery status.
+
+A word must be taught through several different activities.
+
+Example:
+
+WORD: APPLE
+
+1. Show an apple illustration.
+2. Play native English pronunciation.
+3. Display the word APPLE.
+4. Ask the child to select the correct image.
+5. Ask the child to repeat the word.
+6. Present the word inside a sentence.
+7. Ask the child to remember the word without displaying it.
+8. Reintroduce it in a different context.
+9. Test recall after several days.
+
+A word is not considered mastered after one correct answer.
+
+### B. Listening
+
+Develop the ability to understand spoken English.
+
+Activities:
+
+- Listen and select.
+- Listen and identify an object.
+- Understand short instructions.
+- Listen to conversations.
+- Listen to stories.
+- Identify numbers, colors and locations.
+- Understand questions.
+- Follow multi-step instructions.
+
+Audio should initially use clear, natural native-speaker pronunciation.
+
+Include multiple accents gradually, starting with consistent pronunciation models.
+
+### C. Speaking
+
+Develop confidence in producing English.
+
+Activities:
+
+- Repeat words.
+- Repeat short sentences.
+- Describe pictures.
+- Answer simple questions.
+- Complete conversations.
+- Role-play everyday situations.
+- Describe personal preferences.
+- Ask for information.
+
+Speech recognition must account for the fact that children's pronunciation is developing.
+
+Do not punish minor pronunciation differences when the intended word is understandable.
+
+If speech recognition is unavailable, provide alternative activities.
+
+### D. Reading
+
+A structured reading curriculum:
+
+1. Alphabet recognition.
+2. Letter sounds.
+3. Phonemic awareness.
+4. Short vowel sounds.
+5. Consonant sounds.
+6. CVC words.
+7. Basic blending.
+8. Common phonics patterns.
+9. Sight words.
+10. Short sentences.
+11. Illustrated stories.
+12. Reading comprehension.
+13. Longer passages.
+
+Do not rely exclusively on memorizing whole words.
+
+Teach decoding systematically.
+
+### E. Writing
+
+Progressive development:
+
+1. Recognizing letters.
+2. Tracing letters.
+3. Writing letters.
+4. Completing missing letters.
+5. Spelling familiar words.
+6. Arranging words into sentences.
+7. Writing short sentences.
+8. Answering simple questions.
+9. Writing short descriptions.
+10. Writing simple messages.
+
+Writing activities should adapt to the child's reading and spelling abilities.
+
+## 3.3 Grammar curriculum
+
+Grammar must be introduced gradually through meaningful language.
+
+Curriculum topics:
+
+- Personal pronouns.
+- Nouns.
+- Singular and plural.
+- Articles: a / an / the.
+- This / That.
+- These / Those.
+- Basic adjectives.
+- Colors and numbers.
+- Have / Has.
+- Am / Is / Are.
+- Present Simple.
+- Basic questions.
+- Negatives.
+- Prepositions of place.
+- Can / Can't.
+- Possessives.
+- Present Continuous.
+- Basic Past Simple.
+
+Do not introduce advanced grammar before the child has sufficient vocabulary and comprehension.
+
+## 3.4 Everyday English curriculum
+
+This is a major differentiator.
+
+Children must learn English that is useful outside the classroom.
+
+Build a dedicated REAL LIFE ENGLISH section.
+
+Topics:
+
+1. Introducing yourself.
+2. Meeting new friends.
+3. Greeting people.
+4. Asking someone's name.
+5. Asking for help.
+6. Understanding directions.
+7. Ordering food.
+8. Visiting a restaurant.
+9. Shopping.
+10. Visiting a supermarket.
+11. At the airport.
+12. At the hotel.
+13. At the beach.
+14. At school.
+15. Playing with friends.
+16. Sports.
+17. Video games.
+18. Talking about family.
+19. Talking about hobbies.
+20. Describing feelings.
+21. Asking questions.
+22. Understanding signs.
+23. Understanding basic safety instructions.
+24. Talking to a doctor.
+25. Traveling abroad.
+
+Each topic must include:
+
+- Essential vocabulary.
+- Audio.
+- Short dialogue.
+- Interactive scenario.
+- Comprehension questions.
+- Speaking practice.
+- Vocabulary review.
+- Practical challenge.
+
+Example:
+
+SCENARIO: ORDERING ICE CREAM
+
+Character: Ice cream seller.
+
+Seller: Hello! What would you like?
+
+Child: I would like chocolate ice cream.
+
+Seller: Small or large?
+
+Child: Small, please.
+
+Seller: Here you go!
+
+Child: Thank you!
+
+The child must actively participate rather than only watch.
+
+---
+
+# PART 4 – CURRICULUM AND CONTENT ENGINE
+
+## 4.1 Content architecture
+
+Build a scalable content library.
+
+Initial target:
+
+- 1,500 carefully selected vocabulary entries.
+- 30+ learning categories.
+- 100+ short stories.
+- 100+ practical conversations.
+- 200+ listening exercises.
+- 200+ reading exercises.
+- 200+ spelling activities.
+- 100+ grammar activities.
+- 100+ interactive games.
+
+These are long-term content targets, not a requirement to generate everything before launch.
+
+Every content item must be reviewed for age appropriateness, linguistic accuracy and educational value.
+
+## 4.2 Vocabulary categories
+
+Initial categories:
+
+1. Alphabet.
+2. Numbers.
+3. Colors.
+4. Shapes.
+5. Animals.
+6. Family.
+7. Body parts.
+8. Food.
+9. Fruits.
+10. Vegetables.
+11. Drinks.
+12. Clothes.
+13. School.
+14. Classroom objects.
+15. Toys.
+16. Home.
+17. Furniture.
+18. Rooms.
+19. Nature.
+20. Weather.
+21. Seasons.
+22. Transportation.
+23. Vehicles.
+24. Sports.
+25. Emotions.
+26. Actions.
+27. Verbs.
+28. Adjectives.
+29. Places.
+30. Professions.
+31. Time.
+32. Days and months.
+33. Directions.
+34. Technology.
+35. Travel.
+36. Shopping.
+37. Restaurant.
+38. Health and hygiene.
+39. Social interaction.
+40. Everyday expressions.
+
+Each category must have several difficulty levels.
+
+## 4.3 Word selection
+
+Prioritize:
+
+- High-frequency English words.
+- Useful everyday expressions.
+- Words relevant to children.
+- Words that support sentence construction.
+- Words that appear frequently in spoken language.
+- Words that can be demonstrated visually.
+
+Avoid filling the vocabulary database with rare words simply to increase the word count.
+
+## 4.4 Vocabulary relationships
+
+The system should understand semantic relationships.
+
+Example:
+
+APPLE:
+- Fruit.
+- Food.
+- Red.
+- Green.
+- Sweet.
+- Eat.
+- Banana.
+- Orange.
+
+This enables contextual learning and the creation of meaningful exercises.
+
+## 4.5 Content quality
+
+Every lesson must have:
+
+- Clear educational objective.
+- Target vocabulary.
+- Age-appropriate instructions.
+- Correct Hebrew translation.
+- Correct English.
+- Correct audio.
+- Difficulty level.
+- Assessment criteria.
+- Review mapping.
+
+Never generate unverified English content automatically and present it as authoritative educational material.
+
+---
+
+# PART 5 – MEMORY AND ADAPTIVE LEARNING ENGINE
+
+This is one of the most important components of the entire project.
+
+The platform must maintain a persistent learning profile for every child.
+
+## 5.1 Word memory states
+
+Every word has an independent learning state:
+
+1. NEW – Never introduced.
+2. INTRODUCED – Seen or heard.
+3. LEARNING – Still requires assistance.
+4. FAMILIAR – Usually recognized.
+5. PRACTICING – Can be recalled with occasional mistakes.
+6. MASTERED – Consistently understood and recalled.
+7. NEEDS_REVIEW – Previously learned but currently showing recall problems.
+
+Do not use a single binary known/unknown field.
+
+## 5.2 Multi-dimensional mastery
+
+Track separate abilities:
+
+- Visual recognition.
+- English-to-Hebrew understanding.
+- Hebrew-to-English recall.
+- Audio recognition.
+- Pronunciation.
+- Spelling.
+- Sentence comprehension.
+- Practical usage.
+
+A child may understand a word when hearing it but fail to remember how to say it.
+
+The system must preserve that distinction.
+
+## 5.3 Spaced repetition
+
+Implement an adaptive spaced-repetition algorithm.
+
+Initial review intervals:
+
+- First exposure.
+- Same session.
+- Next day.
+- 3 days.
+- 7 days.
+- 14 days.
+- 30 days.
+- 60 days.
+- 90 days.
+
+These are starting defaults, not fixed rules.
+
+Adjust the next review date based on:
+
+- Correct or incorrect answer.
+- Response difficulty.
+- Number of hints.
+- Response time.
+- Previous performance.
+- Time since previous exposure.
+- Activity type.
+
+A wrong answer should shorten the next review interval.
+
+Repeated successful recall should gradually extend it.
+
+Avoid marking a word as mastered based on repeated answers within one session.
+
+## 5.4 Memory engine data
+
+For every answer, save:
+
+- Child ID.
+- Word ID.
+- Activity ID.
+- Timestamp.
+- Correct / incorrect.
+- Response type.
+- Hint used.
+- Number of attempts.
+- Response duration.
+- Difficulty.
+- Previous mastery state.
+- New mastery state.
+- Next review date.
+
+## 5.5 Adaptive lesson generation
+
+Every new lesson should consider:
+
+1. Previous learning history.
+2. Words due for review.
+3. Words recently forgotten.
+4. Current skill level.
+5. Learning goals.
+6. Weaknesses.
+7. Recent lesson performance.
+8. Variety of activities.
+
+Suggested initial lesson composition:
+
+- 30% review.
+- 40% new material.
+- 20% contextual application.
+- 10% challenge.
+
+These percentages must be configurable and adjusted according to the child's progress.
+
+Never force new vocabulary when foundational knowledge is unstable.
+
+## 5.6 Learning recommendations
+
+Examples:
+
+"Alon recognizes most animal vocabulary but needs more practice producing the words independently."
+
+"Eitan understands colors when hearing them but needs additional spelling practice."
+
+The system should generate recommendations from actual learning data, not assumptions.
+
+---
+
+# PART 6 – USER EXPERIENCE AND INTERFACE
+
+## 6.1 Design vision
+
+The visual quality must be comparable to a premium children's educational product.
+
+The interface must be:
+
+- Extremely intuitive.
+- Visually rich.
+- Friendly.
+- Modern.
+- Responsive.
+- Fast.
+- Accessible.
+- Consistent.
+- Age-appropriate.
+
+It must not look like a spreadsheet, school portal or generic AI-generated dashboard.
+
+## 6.2 8K visual standard
+
+Build an 8K-ready visual system.
+
+Requirements:
+
+- High-resolution illustrations.
+- SVG for scalable interface graphics.
+- High-quality character artwork.
+- Crisp typography.
+- Responsive layouts.
+- High-resolution backgrounds.
+- Optimized animation assets.
+- Proper image compression.
+- Device pixel ratio awareness.
+
+Do not force 8K image downloads on mobile devices.
+
+Use responsive image variants and adaptive quality.
+
+The application must look excellent on:
+
+- Mobile phones.
+- Android tablets.
+- Desktop monitors.
+- 4K displays.
+- 8K displays.
+
+## 6.3 Visual identity
+
+Working name: ENGLISH ADVENTURE.
+
+Create an original visual language.
+
+Suggested concept:
+
+A colorful exploration world where children discover English through missions, locations, characters and interactive challenges.
+
+Avoid an overly childish appearance.
+
+Alon must feel that the platform respects his age.
+
+Eitan should find it exciting and understandable.
+
+Create a consistent design system:
+
+- Color palette.
+- Typography.
+- Buttons.
+- Cards.
+- Navigation.
+- Progress indicators.
+- Character illustrations.
+- Animation rules.
+- Feedback states.
+- Sound effects.
+
+## 6.4 Main dashboard
+
+The first screen must immediately communicate what the child should do.
+
+Display:
+
+- Personalized greeting.
+- Character/avatar.
+- Today's mission.
+- Continue learning button.
+- Review due today.
+- Current progress.
+- Recent achievement.
+- Learning world/map.
+- Short motivational message.
+
+Do not overload the home screen.
+
+The child should be able to start learning without reading long instructions.
+
+## 6.5 Navigation
+
+Maximum five primary navigation destinations:
+
+1. HOME
+2. LEARN
+3. ADVENTURE
+4. MY WORDS
+5. MY PROGRESS
+
+Settings and parent controls must be separated from the child's primary navigation.
+
+## 6.6 Interaction rules
+
+Every interaction must have immediate feedback.
+
+Examples:
+
+Correct answer:
+- Pleasant animation.
+- Short positive sound.
+- Clear confirmation.
+- Appropriate reward.
+
+Incorrect answer:
+- Gentle response.
+- Optional hint.
+- Another attempt.
+- Brief explanation when useful.
+
+Never use:
+- Shame.
+- Negative labels.
+- Public rankings.
+- Punitive streak resets.
+- Excessive flashing.
+- Unnecessary timers.
+- Reward manipulation.
+
+Animations must support learning, not distract from it.
+
+Include a reduced-motion setting.
+
+---
+
+# PART 7 – GAME SYSTEM
+
+## 7.1 Adventure map
+
+Create an interactive learning world.
+
+Possible locations:
+
+- Alphabet Island.
+- Animal Kingdom.
+- Food City.
+- School Town.
+- Nature Forest.
+- Space Station.
+- Travel World.
+- Adventure City.
+- Real Life World.
+
+Each location unlocks through learning progress.
+
+Unlocks must reflect demonstrated knowledge, not merely time spent.
+
+## 7.2 Learning missions
+
+Examples:
+
+- Find five animals.
+- Help a character order food.
+- Identify ten classroom objects.
+- Complete a short conversation.
+- Read a story and answer questions.
+- Remember yesterday's vocabulary.
+- Describe a picture.
+
+## 7.3 Rewards
+
+Use a balanced reward system:
+
+- XP.
+- Stars.
+- Badges.
+- Collectible objects.
+- Avatar accessories.
+- New environments.
+- Mission completion.
+
+Rewards must reinforce effort and learning.
+
+Do not award excessive points for random clicking.
+
+## 7.4 Mini-games
+
+Build reusable game templates:
+
+1. Picture matching.
+2. Word matching.
+3. Memory cards.
+4. Listen and choose.
+5. Word puzzle.
+6. Missing letters.
+7. Sentence builder.
+8. Picture description.
+9. Word sorting.
+10. Find the object.
+11. Listen and repeat.
+12. Interactive story.
+13. Drag and drop.
+14. Pronunciation challenge.
+15. Conversation simulation.
+
+Each game must support multiple content sets.
+
+Do not create separate hardcoded game logic for every vocabulary category.
+
+---
+
+# PART 8 – STORIES AND REAL-WORLD SIMULATIONS
+
+## 8.1 Interactive stories
+
+Stories should introduce and reinforce vocabulary naturally.
+
+Each story includes:
+
+- Illustrated scenes.
+- Narration.
+- Highlighted vocabulary.
+- Optional Hebrew support.
+- Comprehension questions.
+- Character interaction.
+- Follow-up activities.
+
+The same vocabulary should appear again in later stories.
+
+## 8.2 Real-world simulation engine
+
+Build interactive environments.
+
+Examples:
+
+### Supermarket
+
+The child must:
+- Find milk.
+- Identify bread.
+- Ask where the apples are.
+- Understand prices.
+- Complete a simple purchase conversation.
+
+### Airport
+
+The child must:
+- Recognize passport.
+- Identify boarding gate.
+- Understand basic instructions.
+- Answer simple questions.
+
+### Restaurant
+
+The child must:
+- Read a basic menu.
+- Choose food.
+- Order a drink.
+- Ask for the bill.
+
+### Meeting a friend
+
+The child must:
+- Introduce themselves.
+- Ask questions.
+- Answer questions.
+- Describe hobbies.
+
+Scenarios must gradually become more difficult.
+
+---
+
+# PART 9 – PARENT DASHBOARD
+
+Create a separate parent area protected by authentication.
+
+The parent dashboard must show:
+
+## 9.1 Individual overview
+
+For each child:
+
+- Total words introduced.
+- Words currently being learned.
+- Words mastered.
+- Words requiring review.
+- Listening level.
+- Reading level.
+- Speaking progress.
+- Writing progress.
+- Grammar progress.
+- Recent activity.
+- Learning consistency.
+
+## 9.2 Learning analytics
+
+Charts:
+
+- Vocabulary growth over time.
+- Retention rate.
+- Review success.
+- Skills development.
+- Weekly learning time.
+- Topics completed.
+- Areas needing attention.
+
+Distinguish between exposure, recognition and demonstrated mastery.
+
+## 9.3 Parent controls
+
+Parents can:
+
+- Add vocabulary.
+- Edit translations.
+- Correct content.
+- Add audio.
+- Add illustrations.
+- Create learning missions.
+- Adjust difficulty.
+- Set daily learning goals.
+- Review errors.
+- Reset a specific lesson.
+- Export learning records.
+- Manage both child profiles.
+
+## 9.4 Weekly learning report
+
+Generate an easy-to-understand report:
+
+- What the child learned.
+- What the child remembers.
+- What needs reinforcement.
+- New skills developed.
+- Recommended next steps.
+
+Avoid making unsupported claims about intelligence, learning disorders or developmental progress.
+
+---
+
+# PART 10 – TECHNICAL ARCHITECTURE
+
+## 10.1 Technology requirements
+
+The project must use:
+
+### Frontend
+- Modern responsive web application.
+- HTML5.
+- CSS3.
+- JavaScript.
+- Modular components.
+- PWA support.
+- Offline-capable learning activities where practical.
+
+### Backend
+- Google Apps Script (GAS).
+- Google Sheets as the initial structured database.
+- Google Drive for managed media assets.
+
+### Android
+- APK build using a maintainable Android packaging approach.
+- Prefer Capacitor if it integrates cleanly with the chosen frontend.
+- The APK must load the same application experience.
+- Do not maintain two separate products.
+
+### Media
+Organized asset management:
+
+- Images.
+- SVG.
+- Audio.
+- Illustrations.
+- Animation.
+- Video where educationally justified.
+
+## 10.2 Architecture principles
+
+Separate the application into:
+
+1. UI layer.
+2. Learning engine.
+3. Content engine.
+4. User/profile engine.
+5. Memory and review engine.
+6. Game engine.
+7. Analytics engine.
+8. API/backend layer.
+9. Data storage layer.
+10. Media management layer.
+
+No business logic should be embedded unnecessarily inside UI components.
+
+The application must be data-driven.
+
+New vocabulary, lessons, games and stories should be added without rewriting the core application.
+
+## 10.3 Google Sheets database
+
+Create a structured Google Spreadsheet.
+
+Recommended sheets:
+
+### CONFIG
+Global settings and application configuration.
+
+### USERS
+- user_id
+- name
+- grade
+- avatar
+- active
+- created_at
+
+### PROFILES
+- user_id
+- current_level
+- preferred_activity_types
+- learning_goal
+- daily_target
+- last_active
+
+### VOCABULARY
+- word_id
+- english
+- hebrew
+- phonetic
+- audio_url
+- image_url
+- category_id
+- difficulty
+- example_sentence
+- example_translation
+- grammar_metadata
+- active
+
+### CATEGORIES
+- category_id
+- name_en
+- name_he
+- description
+- difficulty
+- parent_category
+
+### LESSONS
+- lesson_id
+- title
+- description
+- skill
+- difficulty
+- content_json
+- estimated_duration
+- active
+
+### ACTIVITIES
+- activity_id
+- lesson_id
+- activity_type
+- content_json
+- difficulty
+- scoring_rules
+
+### WORD_PROGRESS
+- user_id
+- word_id
+- mastery_state
+- recognition_score
+- recall_score
+- listening_score
+- speaking_score
+- spelling_score
+- usage_score
+- last_reviewed
+- next_review
+- consecutive_successes
+
+### ANSWER_LOG
+- event_id
+- user_id
+- activity_id
+- word_id
+- timestamp
+- is_correct
+- response_type
+- attempts
+- hints
+- response_time
+- difficulty
+
+### LESSON_HISTORY
+- session_id
+- user_id
+- lesson_id
+- started_at
+- completed_at
+- score
+- completion_status
+
+### ACHIEVEMENTS
+- achievement_id
+- name
+- description
+- reward_type
+- criteria_json
+
+### USER_ACHIEVEMENTS
+- user_id
+- achievement_id
+- earned_at
+
+### MEDIA_LIBRARY
+- media_id
+- media_type
+- file_url
+- thumbnail_url
+- associated_content_id
+- license
+- attribution
+
+### DAILY_ACTIVITY
+- user_id
+- date
+- duration
+- activities_completed
+- words_reviewed
+- words_learned
+
+### PARENT_SETTINGS
+- setting_id
+- setting_value
+- updated_at
+
+## 10.4 Google Apps Script requirements
+
+Implement a clean API layer.
+
+Required operations:
+
+- Get user profile.
+- Update user profile.
+- Get dashboard.
+- Get daily learning plan.
+- Get vocabulary.
+- Get due reviews.
+- Submit answer.
+- Update word mastery.
+- Calculate next review date.
+- Complete lesson.
+- Save achievement.
+- Get learning history.
+- Get parent analytics.
+- Manage content.
+
+Use batch reads and writes.
+
+Avoid individual spreadsheet calls for every answer.
+
+Use:
+- LockService for critical concurrent updates.
+- CacheService for frequently accessed content.
+- PropertiesService for configuration and secrets.
+- Structured error handling.
+- API versioning.
+- Input validation.
+- Logging.
+
+Do not expose spreadsheet editing credentials or administrative endpoints to the child-facing application.
+
+Do not store sensitive authentication secrets in frontend code.
+
+## 10.5 Scalability limitations
+
+Google Sheets and Apps Script are acceptable for the initial family-scale deployment.
+
+However:
+
+- Keep the database abstraction separate from the learning engine.
+- Avoid treating Sheets as a high-concurrency production database.
+- Document Apps Script quotas.
+- Build a migration path to a proper database.
+- Keep content storage independent from progress storage.
+
+The system must remain maintainable when the vocabulary library grows.
+
+## 10.6 Offline functionality
+
+Where possible:
+
+- Cache application shell.
+- Cache current lesson.
+- Cache required images.
+- Cache required audio.
+- Store pending learning events locally.
+- Synchronize when connectivity returns.
+
+Never silently discard learning progress.
+
+Implement conflict handling and duplicate-event protection.
+
+---
+
+# PART 11 – MEDIA AND ANIMATION SYSTEM
+
+## 11.1 Media quality
+
+Use original, consistent illustrations.
+
+Avoid random images from different visual styles.
+
+Create a unified visual world.
+
+## 11.2 Asset structure
+
+Suggested structure:
+
+MEDIA/
+  characters/
+  avatars/
+  backgrounds/
+  worlds/
+  vocabulary/
+  animals/
+  food/
+  transport/
+  school/
+  emotions/
+  objects/
+  audio/
+  pronunciation/
+  stories/
+  animations/
+  achievements/
+  UI/
+
+## 11.3 Audio requirements
+
+Every initial vocabulary item should have:
+
+- English pronunciation.
+- Clear native-speaker recording.
+- Appropriate playback speed.
+- Replay button.
+- Optional slower playback.
+
+Audio should be accessible without opening a separate screen.
+
+## 11.4 Animation
+
+Use animations for:
+
+- Correct answers.
+- Character reactions.
+- World transitions.
+- Unlocking achievements.
+- Completing missions.
+- Introducing vocabulary.
+- Story progression.
+
+Animations must remain smooth on ordinary Android devices.
+
+Use lightweight assets where possible.
+
+---
+
+# PART 12 – SECURITY AND CHILD PRIVACY
+
+This is a child-facing product.
+
+Requirements:
+
+- Parent-controlled access.
+- No public profiles.
+- No social network.
+- No advertising.
+- No unnecessary personal data collection.
+- No collection of children's location.
+- No public leaderboards.
+- No direct communication with strangers.
+- No third-party tracking without a clear necessity and appropriate consent.
+- Secure backend access.
+- Parent-controlled data deletion and export.
+
+Do not store children's raw voice recordings by default.
+
+If speech recognition is introduced, document where audio is processed, what is transmitted and how long it is retained.
+
+Any external AI integration must have explicit privacy and cost controls.
+
+---
+
+# PART 13 – LEARNING SESSION DESIGN
+
+## 13.1 Standard session
+
+Target duration: 10–15 minutes initially.
+
+Suggested structure:
+
+1. Welcome and daily mission – 30 seconds.
+2. Vocabulary review – 2 minutes.
+3. New learning – 3 minutes.
+4. Interactive activity – 3 minutes.
+5. Real-world application – 3 minutes.
+6. Quick recall assessment – 1 minute.
+7. Reward and progress – 30 seconds.
+
+Durations are adjustable.
+
+Never force a child to complete a session.
+
+Provide a natural stopping point.
+
+## 13.2 Adaptive session length
+
+If the child demonstrates fatigue or repeated errors:
+
+- Reduce difficulty.
+- Offer a different activity.
+- Reduce the number of new words.
+- Offer a break.
+
+If the child demonstrates mastery:
+
+- Increase complexity.
+- Introduce new vocabulary.
+- Use longer sentences.
+- Offer open-ended challenges.
+
+---
+
+# PART 14 – INITIAL PRODUCT RELEASE (MVP)
+
+Do not attempt to build the entire platform in one development step.
+
+The initial release must be excellent in a smaller number of areas.
+
+## MVP requirements
+
+1. Two independent child profiles.
+2. Parent dashboard.
+3. Vocabulary database.
+4. 300 quality-controlled vocabulary items.
+5. At least 10 vocabulary categories.
+6. Audio pronunciation.
+7. High-quality illustrations.
+8. Vocabulary learning engine.
+9. Spaced repetition.
+10. Persistent memory.
+11. At least 8 reusable game types.
+12. Basic reading and phonics curriculum.
+13. Listening activities.
+14. Interactive stories.
+15. Initial real-life scenarios.
+16. Daily learning plan.
+17. Progress tracking.
+18. Achievement system.
+19. Google Sheets integration.
+20. Google Apps Script backend.
+21. PWA support.
+22. Android APK.
+23. Responsive mobile and tablet interface.
+24. Offline support for downloaded learning content.
+
+## MVP acceptance criteria
+
+The MVP is not complete until:
+
+- Alon and Eitan have fully separate profiles.
+- Learning progress persists after closing the application.
+- The system correctly schedules reviews.
+- Previously mastered words can return for review.
+- Incorrect answers affect future learning.
+- The system can generate a personalized lesson.
+- Every activity saves its results.
+- Parent analytics reflect actual stored data.
+- All essential functions work on Android.
+- The interface is intuitive without adult assistance.
+- The application works on mobile and desktop.
+- No critical data is lost during synchronization.
+
+---
+
+# PART 15 – DEVELOPMENT ROADMAP
+
+Build the project in phases.
+
+### PHASE 0 – Product foundation
+
+- Define architecture.
+- Establish design system.
+- Define data model.
+- Define content schema.
+- Establish project documentation.
+- Create technical conventions.
+
+### PHASE 1 – Core learning infrastructure
+
+- Google Sheets.
+- Google Apps Script.
+- Profiles.
+- Vocabulary.
+- Progress storage.
+- Review scheduling.
+- API layer.
+
+### PHASE 2 – Learning experience
+
+- Dashboard.
+- Vocabulary learning.
+- Audio.
+- Images.
+- Reusable games.
+- Immediate feedback.
+- Daily learning plan.
+
+### PHASE 3 – Educational expansion
+
+- Phonics.
+- Reading.
+- Listening.
+- Speaking.
+- Writing.
+- Grammar.
+- Interactive stories.
+
+### PHASE 4 – Gamification
+
+- Adventure world.
+- Missions.
+- Achievements.
+- XP.
+- Rewards.
+- Character customization.
+
+### PHASE 5 – Parent intelligence
+
+- Learning analytics.
+- Weekly reports.
+- Learning recommendations.
+- Difficulty controls.
+- Content management.
+
+### PHASE 6 – Android and offline
+
+- PWA.
+- Capacitor integration.
+- APK generation.
+- Offline content.
+- Synchronization.
+- Device testing.
+
+### PHASE 7 – Quality assurance
+
+- Educational validation.
+- Usability testing.
+- Mobile performance.
+- Data integrity.
+- Accessibility.
+- Security.
+- Regression testing.
+
+---
+
+# PART 16 – QUALITY ASSURANCE
+
+Create automated tests for:
+
+- User separation.
+- Vocabulary retrieval.
+- Mastery transitions.
+- Spaced repetition.
+- Incorrect answer handling.
+- Review scheduling.
+- Lesson generation.
+- Data persistence.
+- Offline synchronization.
+- API failures.
+- Duplicate events.
+- Parent access restrictions.
+
+Create a manual test checklist for:
+
+- A child using the app independently.
+- A child making repeated mistakes.
+- A child returning after a week.
+- A child switching devices.
+- A parent reviewing progress.
+- A parent correcting vocabulary.
+- A child with a slow internet connection.
+
+No feature should be considered complete merely because it looks correct.
+
+It must also function correctly and save reliable data.
+
+---
+
+# PART 17 – PRODUCT SUCCESS METRICS
+
+Track meaningful learning outcomes.
+
+Primary metrics:
+
+1. Delayed vocabulary recall.
+2. Correct English word production.
+3. Listening comprehension.
+4. Reading comprehension.
+5. Spelling accuracy.
+6. Sentence construction.
+7. Real-world scenario completion.
+8. Retention after 7, 30 and 90 days.
+
+Secondary metrics:
+
+- Lesson completion.
+- Learning consistency.
+- Voluntary return rate.
+- Average session duration.
+- Activity preferences.
+- Parent engagement.
+
+Do not optimize the product simply for screen time.
+
+A shorter session with better long-term retention is preferable to an unnecessarily long session.
+
+---
+
+# PART 18 – STRICT CLAUDE CODE DEVELOPMENT RULES
+
+These instructions are mandatory.
+
+## 18.1 Work discipline
+
+Before coding:
+
+1. Inspect the existing repository.
+2. Inspect all existing files.
+3. Identify existing technology.
+4. Identify deployment requirements.
+5. Create a development plan.
+6. Document architectural decisions.
+
+Never overwrite existing files blindly.
+
+## 18.2 No destructive changes
+
+- Never remove a feature without explicit authorization.
+- Never replace working architecture without explaining why.
+- Never delete user data.
+- Never introduce a breaking change without documenting it.
+- Maintain a working backup.
+- Keep GitHub as the authoritative source of code.
+- Use small, reviewable commits.
+
+## 18.3 Documentation
+
+Maintain:
+
+- README.md
+- CLAUDE.md
+- PRD.md
+- ARCHITECTURE.md
+- DATABASE_SCHEMA.md
+- API_SPEC.md
+- CONTENT_GUIDELINES.md
+- DESIGN_SYSTEM.md
+- CHANGELOG.md
+- TEST_PLAN.md
+
+Update documentation whenever the implementation changes.
+
+## 18.4 Development workflow
+
+For each phase:
+
+1. Explain what will be built.
+2. Identify files that will change.
+3. Implement the feature.
+4. Run tests.
+5. Verify desktop.
+6. Verify mobile.
+7. Verify data persistence.
+8. Report what was completed.
+9. Identify remaining work.
+
+Do not claim that a feature is complete without testing it.
+
+## 18.5 Preview discipline
+
+Provide previews of changed areas.
+
+Do not repeatedly regenerate the entire application to show small changes.
+
+Preserve existing functionality.
+
+## 18.6 Performance
+
+- Avoid unnecessary dependencies.
+- Avoid loading all media at startup.
+- Lazy-load images.
+- Optimize audio.
+- Use efficient data retrieval.
+- Cache static content.
+- Minimize network requests.
+- Avoid expensive animations on low-powered devices.
+
+---
+
+# PART 19 – FINAL PRODUCT DEFINITION
+
+ENGLISH ADVENTURE must become a personal English-learning companion.
+
+It should remember what Alon and Eitan learned yesterday, understand what they remember today, identify what they have forgotten and decide what they should learn next.
+
+It should teach them how to:
+
+- Understand English.
+- Speak English.
+- Read English.
+- Write English.
+- Think through simple English sentences.
+- Ask questions.
+- Communicate with people.
+- Travel independently in English-speaking environments.
+- Use English naturally in everyday situations.
+
+The system must combine professional pedagogy, intelligent memory, high-quality content, engaging experiences and reliable technology.
+
+**The most important product requirement:**
+
+When Alon or Eitan opens the application, it must feel as though the application knows them, understands their progress and has prepared exactly the right learning experience for that day.
+
+This is not a collection of English games.
+
+This is a long-term personalized language education platform.
+
+**END OF PRD**

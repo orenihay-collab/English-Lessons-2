@@ -1,0 +1,1418 @@
+PRD 2.0 – ENGLISH ADVENTURE
+The Ultimate Game-Grade UI/UX, Motion, Sound & Interaction Design System
+Design specification
+ 2027 visual direction
+
+
+המשימה: להפוך את ENGLISH ADVENTURE מחוויית לימוד רגילה למשחק מחשב אינטראקטיבי, חי, עשיר ומלוטש, שבו לימוד אנגלית מרגיש כמו הרפתקה אמיתית.
+
+אני רוצה להגדיר כאן משהו חשוב: אנחנו לא מחפשים אתר לימודי עם כפתורים צבעוניים ואנימציות. אנחנו מחפשים חוויה שמרגישה כאילו צוות של Game Designers, Motion Designers, Sound Designers, מומחי UX ומעצבי משחקי AAA עבד עליה.
+
+ההבדל הוא בכל הפרטים:
+- איך העולם מגיב כשהילד מזיז את העכבר.
+- איך דמות מסתכלת על הילד כשהוא נכנס.
+- איך כפתור מגיב ללחיצה.
+- איך מילה חדשה מופיעה.
+- איך נשמעת הצלחה.
+- איך המערכת מגיבה לטעות.
+- איך הילד עובר ממשימה למשימה.
+- איך עברית ואנגלית משתלבות בלי ליצור עומס.
+- איך הממשק מרגיש חי גם כשלא נוגעים בו.
+עיקרון מנחה: כל פיקסל, כל תנועה וכל צליל חייבים לשרת את חוויית המשתמש ואת הלמידה.
+1. עקרונות העיצוב – חוקת המוצר
+המסמך הזה מחייב את כל מסכי המערכת, כולל מסכים עתידיים שעדיין לא פותחו.
+עיקרון	דרישת מוצר
+Game-grade	חוויית משחק אמיתית, לא אתר עם ניקוד
+Living World	העולם והדמויות מגיבים לפעולות הילד
+Premium Motion	אנימציות מודרניות, פיזיקה ותנועה טבעית
+Spatial UI	תחושת עומק, שכבות, תאורה ומרחב
+Tactile Interaction	גרירה, שחרור, הצמדה ומשוב מיידי
+Sound Identity	שפה מוזיקלית וקולית ייחודית
+Bilingual Native UX	עברית ואנגלית משולבות באופן מושלם
+Adaptive Experience	ממשק שמגיב להתקדמות ולמצב הלמידה
+Zero Friction	כל פעולה ברורה, מהירה ואינטואיטיבית
+Performance First	חוויה חלקה גם במחשבים וטאבלטים רגילים
+
+מה אסור שיקרה
+- אנימציות CSS פשוטות שמרגישות כמו מצגת.
+- כפתורים שטוחים וחסרי תגובה.
+- אימוג'י שמשמשים במקום איורים מקצועיים.
+- קפיצות מוגזמות בכל לחיצה.
+- צלילים זולים או צלילי משחקי מובייל ישנים.
+- חלונות קופצים בכל פעולה.
+- תפריטים עמוסים.
+- Drag & Drop שלא מרגיש טבעי.
+- ממשק שנראה כמו מערכת ניהול.
+- שימוש בגרפיקה באיכות נמוכה במסכים גדולים.
+- תרגום עברי ואנגלי שמפרק את מבנה המסך.
+- אנימציות שמפריעות לקריאת המילה או לשמיעת ההגייה.
+השראה עיצובית: לקחת את רמת המלוטשות והמשוב של משחקי מחשב מודרניים, את הבהירות של מוצרי Apple, את איכות האינטראקציות של משחקי הרפתקאות ואת הנגישות של מערכות לימוד מובילות. לא להעתיק משחק קיים.
+2. שפה ויזואלית – Visual Identity
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+12
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2.1 סגנון אמנותי
+הכיוון המומלץ:
+
+Premium Stylized 3D Adventure.
+
+לא ריאליזם כבד, לא Minecraft, לא משחק דו-ממדי לילדים קטנים.
+
+השפה הגרפית צריכה לכלול:
+- עולם תלת-ממדי עם עומק.
+- תאורה דינמית.
+- צללים רכים.
+- חומרים עם טקסטורה.
+- דמויות עם הבעות פנים.
+- אובייקטים עם נפח.
+- רקעים עם שכבות עומק.
+- תנועה טבעית של הסביבה.
+- צבעוניות עשירה אבל מאוזנת.
+יש להימנע ממראה פלסטיק זול. גם בעולם צבעוני צריך להיות חומריות, תאורה וקומפוזיציה איכותית.
+2.2 מערכת צבעים
+הצבעים צריכים לשדר הרפתקה, ביטחון, שמחה ותחכום.
+שימוש	כיוון צבע
+Primary	Deep Indigo
+Secondary	Electric Blue
+Adventure	Turquoise
+Success	Fresh Emerald
+Reward	Warm Gold
+Energy	Coral
+Background	Midnight Navy / Soft Sky
+Learning Surface	Warm White
+Warning	Soft Amber
+
+הצבעים יוגדרו כ-Design Tokens, ולא יפוזרו כערכים אקראיים בקוד.
+2.3 עומק ותאורה
+כל רכיב משמעותי יקבל הגדרת עומק:
+- Background layer.
+- Environment layer.
+- Interactive layer.
+- Foreground layer.
+- Floating elements.
+תאורה יכולה להשתנות בהתאם לאזור בעולם, אך לא תשתנה באופן שמקשה על קריאת הטקסט.
+2.4 טיפוגרפיה
+יש להשתמש בפונט עברי ואנגלי איכותי, עם התאמה מלאה בין המשקלים.
+
+המלצה:
+- Rubik או Heebo לעברית.
+- Inter או Nunito Sans לאנגלית.
+- פונט תצוגה ייחודי לכותרות משחקיות, רק אם נשאר קריא.
+דרישות:
+- תמיכה מלאה ב-RTL ו-LTR.
+- מספרים ברורים.
+- אותיות אנגליות שאינן מתבלבלות זו בזו.
+- הבחנה חזקה בין כותרת, מילה, תרגום והוראה.
+- אפשרות להגדלת טקסט.
+- ללא חיתוך אותיות או ערבוב כיווניות.
+
+3. ארכיטקטורת חוויית המשחק
+המערכת צריכה להרגיש כמו עולם אחד רציף, ולא אוסף של דפי אינטרנט.
+
+
+
+
+
+
+
+
+woodwing.com
+
+
+3.1 Main World
+מסך הבית הוא עולם המשחק.
+
+הילד רואה:
+- עולם תלת-ממדי.
+- דמות אישית.
+- אזורי למידה.
+- אזורים נעולים.
+- אזורים שניתן לחקור.
+- משימות זמינות.
+- סימנים חזותיים להתקדמות.
+הילד יכול להזיז את העכבר על אזורים שונים ולקבל תגובות.
+
+דוגמה:
+
+כאשר מעבירים את העכבר מעל Animal Kingdom:
+- האזור מקבל תאורה עדינה.
+- חיות מגיבות.
+- מופיע שם האזור באנגלית ובעברית.
+- נשמע צליל סביבתי עדין.
+- מופיעה משימה זמינה.
+כאשר לוחצים:
+- המצלמה מתקרבת.
+- הסביבה משתנה בהדרגה.
+- נשמע צליל מעבר.
+- הדמות נכנסת לעולם החדש.
+3.2 אזורי העולם
+
+
+
+
+
+
+
+
+
+
+Alphabet Island
+
+אותיות, צלילים וקריאה.
+
+
+
+
+
+
+
+
+
+
+
+Animal Kingdom
+
+חיות, שמות ותיאורים.
+
+
+
+
+
+
+
+
+
+
+
+Food City
+
+מזון, קניות ומסעדות.
+
+
+
+
+
+
+
+
+
+
+
+Space Station
+
+חלל, מדע ואתגרים.
+
+
+
+
+
+
+
+
+
+
+
+School Town
+
+בית ספר, חברים וחפצים.
+
+
+
+
+
+
+
+
+
+
+
+Travel World
+
+טיסות, מלונות וטיולים.
+
+
+3.3 מצלמה ותנועה
+המצלמה צריכה להרגיש כמו מצלמת משחק:
+- תנועה חלקה.
+- Zoom in ו-Zoom out.
+- Pan עדין.
+- Parallax.
+- מעבר בין אזורים.
+- התמקדות באובייקט רלוונטי.
+- חזרה למיקום הקודם.
+המצלמה לא תנוע באופן עצמאי באופן שמפריע להתמצאות.
+
+במחשב:
+- גלגלת עכבר לשליטה בזום כאשר רלוונטי.
+- גרירת רקע לשליטה במצלמה.
+- קליק על אזור לכניסה.
+בטאבלט:
+- Pinch to zoom.
+- Swipe.
+- Tap.
+יש להגדיר גבולות תנועה, כך שהילד לעולם לא יאבד את היכולת לחזור למסך הבית.
+
+4. דמויות חיות – Character Interaction System
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+
+
+הדמות המלווה היא חלק מרכזי מהחוויה.
+
+היא לא תמונה שמופיעה בפינה. היא דמות בעלת אישיות, תנועות, קול ותגובות.
+4.1 מערכת מצבים לדמות
+הדמות צריכה לתמוך במצבים:
+מצב	התנהגות
+Idle	נשימה, מצמוץ, תנועה עדינה
+Attention	מביטה לעבר העכבר או המשימה
+Happy	חיוך ותנועת שמחה
+Thinking	מבט הצידה, מחווה של חשיבה
+Encouraging	מחווה מעודדת
+Surprised	הפתעה חיובית
+Explaining	תנועות גוף בהתאם לדיבור
+Listening	תנועת הקשבה
+Celebrating	אנימציית הצלחה
+Sleeping	מצב מנוחה כאשר הילד עוזב את העולם
+
+הדמות צריכה להגיב להקשר ולא להפעיל אנימציות אקראיות.
+4.2 Character Intelligence
+הדמות תדע:
+- את שם הילד.
+- מה הוא למד.
+- אילו משימות השלים.
+- מתי הצליח.
+- מתי התקשה.
+- מה המשימה הבאה.
+דוגמה:
+
+"Alon! Yesterday you learned five new animal words. Today we're going to use them in a real adventure!"
+
+המערכת לא תמציא הישגים. כל אמירה אישית חייבת להיות מבוססת על נתוני הלמידה.
+4.3 שפת דיבור
+הדמות תדבר בעברית בתחילת הדרך ותשלב אנגלית בהדרגה.
+
+לדוגמה:
+
+"שלום איתן! Ready for a new adventure?"
+
+בהמשך:
+
+"Great job! אתה כבר יודע לזהות 10 חיות באנגלית."
+
+ובהתקדמות גבוהה יותר:
+
+"Can you tell me what this animal is?"
+
+יש להתאים את יחס העברית-אנגלית לרמת הילד, ולא להניח ששניהם צריכים את אותו יחס.
+
+5. Motion Design – מערכת ההנפשות
+זה אחד הפרקים הקריטיים ביותר.
+
+אין להשתמש באנימציות רק כדי שהמסך ייראה יפה. לכל אנימציה יש טריגר, תפקיד, משך, אופן יציאה ותגובה.
+5.1 רמות אנימציה
+רמה	שימוש	משך התחלתי
+Micro	Hover, Press, Focus	120–220ms
+UI	פתיחת כרטיס, מעבר קטן	180–350ms
+Character	תגובות דמות	300–900ms
+Scene	מעבר עולם	500–1,200ms
+Celebration	הישג משמעותי	1,000–2,500ms
+
+אלה ערכי פתיחה לפרוטוטייפ, לא מגבלות קשיחות. יש להתאים אותם לסוג התנועה ולבדוק בפועל.
+5.2 עקרונות תנועה
+להשתמש ב:
+- Natural easing.
+- Spring physics.
+- Staggered entrance.
+- Shared-element transitions.
+- Depth transitions.
+- Motion blur רק כאשר מוצדק.
+- Particle systems במינון.
+- Soft lighting transitions.
+- Parallax.
+- Secondary motion.
+לא להשתמש בתנועה ליניארית בכל מקום.
+
+לא להפעיל אנימציה ארוכה בכל לחיצה.
+5.3 Hover Effects
+כאשר העכבר עובר מעל רכיב אינטראקטיבי:
+1. הרכיב מזהה Hover.
+2. משנה מעט את הגובה או העומק.
+3. מקבל תאורה עדינה.
+4. מציג מצב ברור של בחירה.
+5. משמיע צליל רק אם יש לכך הצדקה.
+האפקט חייב להיות מהיר ומדויק.
+
+אין להפעיל סאונד בכל מעבר עכבר.
+5.4 Press Effects
+בלחיצה:
+- Scale down עדין.
+- תגובת עומק.
+- שינוי תאורה.
+- משוב קולי קצר.
+- מעבר למצב הבא.
+אין להשאיר כפתור במצב לחוץ.
+5.5 Drag & Drop
+הגרירה חייבת להרגיש כמו אינטראקציה פיזית.
+
+
+
+
+
+
+
+
+squarepanda.com
+
+
+דרישות:
+- האובייקט מתרומם מעל המסך.
+- הצל שלו משתנה.
+- האובייקט עוקב אחרי העכבר באופן מדויק.
+- אזורי יעד מקבלים Highlight.
+- אזור מתאים מגיב לפני השחרור.
+- אזור לא מתאים לא מאפשר בלבול.
+- בשחרור מוצלח מתבצעת הצמדה טבעית.
+- בשחרור לא מתאים האובייקט חוזר בעדינות למקומו.
+- אפשר לבטל גרירה.
+- אפשר לנסות שוב.
+דוגמה: בניית משפט
+הילד רואה:
+
+I | like | apples
+
+עליו לגרור את המילים למקומות המתאימים.
+
+בעת גרירת מילה:
+- הכרטיס מתרומם.
+- מופיע צל.
+- המיקום האפשרי מסומן.
+- כאשר המילה מגיעה למקום הנכון, מתבצעת הצמדה.
+- לאחר השלמת המשפט הדמות מקריאה אותו באנגלית.
+יש לתמוך גם ב:
+- Mouse.
+- Touch.
+- Keyboard.
+- Screen readers היכן שניתן.
+לא כל פעולה צריכה להיות גרירה. יש לספק חלופה פשוטה לפעולות מורכבות.
+5.6 Animation State Management
+כל אנימציה חייבת להיות מבוססת State.
+
+לדוגמה:
+
+idle → hover → selected → dragging → dropped → success
+
+אין ליצור אנימציות מתחרות על אותו רכיב.
+
+יש להשתמש ב-Motion Tokens אחידים בכל המערכת.
+
+6. Sound Design – מערכת הסאונד
+Core product requirement
+אני רוצה להתייחס לסאונד כאילו אנחנו מפיקים משחק מחשב מקצועי.
+
+לא לקחת קובצי MP3 אקראיים מהאינטרנט ולחבר אותם לכפתורים.
+
+יש ליצור Sound Identity ייחודית ל-ENGLISH ADVENTURE.
+6.1 ארבע שכבות סאונד
+
+Ambient Sound
+
+רקע סביבתי שמשתנה לפי עולם המשחק.
+
+
+
+
+UI Sound Effects
+
+לחיצות, גרירות, פתיחת תפריטים ומשוב.
+
+
+
+
+Reward & Achievement Sounds
+
+הצלחות, הישגים, פתיחת עולמות ופרסים.
+
+
+
+
+Voice & Learning Audio
+
+דיבור הדמות, הגייה, הוראות וסיפורים.
+
+
+
+6.2 Sound Library
+יש ליצור ספריית סאונד מסודרת.
+Sound ID	פעולה	אופי הצליל
+ui_hover	מעבר עכבר	צליל אוויר עדין
+ui_click	לחיצה	Soft tactile click
+ui_open	פתיחת תפריט	Light magical chime
+ui_close	סגירה	Soft descending tone
+drag_pickup	הרמת אובייקט	Subtle lift
+drag_hover	מעבר מעל יעד	Gentle tonal cue
+drag_drop	שחרור	Soft tactile drop
+answer_correct	תשובה נכונה	Bright musical confirmation
+answer_wrong	תשובה שגויה	Gentle low tone
+hint	קבלת רמז	Warm discovery sound
+word_reveal	גילוי מילה	Magical sparkle
+lesson_complete	השלמת שיעור	Short celebratory melody
+achievement	הישג משמעותי	Unique reward sequence
+world_unlock	פתיחת עולם	Cinematic discovery sound
+transition	מעבר סצנה	Smooth atmospheric transition
+notification	הודעה	Soft attention cue
+
+לכל צליל יהיה:
+- קובץ מקור איכותי.
+- מזהה קבוע.
+- גרסאות שונות לפי הצורך.
+- עוצמת ברירת מחדל.
+- קטגוריה.
+- משך.
+- Priority.
+- אפשרות השתקה.
+- מניעת התנגשויות.
+6.3 מערכת הצלחה
+תשובה נכונה אינה צריכה תמיד להפעיל את אותו הצליל.
+
+יש ליצור שלוש דרגות:
+
+Small Success: צליל קצר ונעים.
+
+Great Success: שילוב של שתי שכבות צליל עם אנימציה.
+
+Major Achievement: מנגינה ייחודית, תגובת דמות ואפקט חזותי.
+
+אין להפעיל חגיגה גדולה על כל תשובה נכונה. אחרת המשמעות של הצלחה מיוחדת נעלמת.
+6.4 מערכת תגובה לטעות
+הילד טעה.
+
+לא צריך להישמע כאילו הפסיד במשחק.
+
+הצליל צריך לשדר:
+- אפשר לנסות שוב.
+- אין בעיה לטעות.
+- יש הזדמנות ללמוד.
+צליל קצר, רך, לא מאיים ולא ילדותי מדי.
+6.5 Ambient Sound
+כל עולם יקבל סביבה קולית משלו.
+
+דוגמאות:
+עולם	סביבה קולית
+Animal Kingdom	ציפורים, רוח ועלים
+Food City	אווירת עיר עדינה
+Space Station	Ambient Sci-Fi רגוע
+Travel World	רוח, ים וצלילי סביבה
+School Town	אווירה עירונית ומשחקית
+Alphabet Island	צלילים מוזיקליים עדינים
+
+הסאונד צריך להיות דינמי אך לא עמוס.
+6.6 Sound Mixing Engine
+נדרש מנוע ניהול סאונד:
+- Master Volume.
+- Music Volume.
+- Ambient Volume.
+- SFX Volume.
+- Voice Volume.
+דרישות נוספות:
+- Fade in / Fade out.
+- Ducking: הנמכת מוזיקת הרקע בזמן דיבור.
+- מניעת השמעת שני קולות דיבור במקביל.
+- Priority למילים והוראות לימוד.
+- זיכרון העדפות הסאונד.
+- מצב Silent.
+- מניעת צלילים כפולים בלחיצות מהירות.
+הדיבור הלימודי חייב להיות ברור יותר מכל שכבת סאונד אחרת.
+6.7 יצירת הסאונד
+יש להשתמש בסאונדים מקוריים או בעלי רישיון מתאים.
+
+פורמטים:
+- WAV או FLAC לקובצי מאסטר.
+- OGG או MP3 להפצה בהתאם לתמיכה.
+- Web Audio API לניהול שכבות וערוצים.
+- Preloading לצלילים קצרים וחיוניים.
+אין להשתמש במוזיקה המוגנת בזכויות יוצרים ללא רישיון מתאים.
+
+7. Voice Experience – הממשק מדבר עם הילד
+זהו רכיב שצריך לקבל טיפול נפרד.
+
+הממשק אינו רק מציג הוראות. הוא יכול לדבר, להסביר, לעודד, להקריא ולנהל אינטראקציה.
+7.1 Voice Personality
+צריך ליצור לדמות קול עקבי.
+
+דרישות:
+- קול נעים.
+- ברור.
+- ידידותי.
+- לא תינוקי.
+- הגייה אנגלית נכונה.
+- עברית טבעית.
+- מהירות דיבור מותאמת לגיל ולרמה.
+- אינטונציה משתנה לפי הקשר.
+- הפסקות טבעיות.
+עדיף לבחור קול אנגלי עקבי וקול עברי עקבי, ולא להחליף קולות בכל שיעור.
+7.2 מצבי דיבור
+1. Welcome – קבלת פנים.
+2. Instruction – הסבר משימה.
+3. Vocabulary – הצגת מילה.
+4. Pronunciation – הגייה.
+5. Encouragement – עידוד.
+6. Feedback – תגובה לתשובה.
+7. Storytelling – הקראת סיפור.
+8. Conversation – שיחה אינטראקטיבית.
+9. Celebration – חגיגת הצלחה.
+10. Guidance – עזרה בניווט.
+7.3 דיבור דו-לשוני
+יש לבנות מערכת חכמה להתאמת השפה.
+שלב	דוגמה
+התחלה	"בוא נלמד מילה חדשה. Apple פירושו תפוח."
+התקדמות	"Listen carefully. What is this?"
+מתקדם	"Can you describe the picture?"
+מתקדם מאוד	"Tell me three things you can see."
+
+אין להקריא אוטומטית כל טקסט במסך.
+
+יש להפריד בין:
+- דיבור אוטומטי.
+- דיבור לפי לחיצה.
+- הקראה של מילה.
+- הקראה של משפט.
+- דיבור שיחתי.
+7.4 Speech Interaction
+בהמשך המוצר:
+
+הילד יכול לדבר עם הדמות.
+
+לדוגמה:
+
+Character: "What's your favorite animal?"
+
+Child: "I like dogs."
+
+Character: "That's great! Dogs are friendly animals."
+
+יש לתמוך בתיקון עדין של שגיאות, בלי להפוך כל משפט לחקירה.
+
+חשוב: זיהוי דיבור של ילדים אינו תמיד מדויק. לכן צריך להציג אפשרויות חלופיות, לאפשר חזרה על התשובה ולשמור על פעילות לימודית גם כשהזיהוי נכשל.
+7.5 Voice Accessibility
+כל הוראה קולית חיונית צריכה להופיע גם בטקסט.
+
+ליד מילים ומשפטים:
+- כפתור Replay.
+- כפתור Slow.
+- אפשרות לראות תרגום.
+- אפשרות לשמוע שוב ללא הגבלה.
+
+8. Hebrew + English – מערכת דו-לשונית מתקדמת
+זה לא מספיק להוסיף כפתור EN/HE.
+
+צריך לתכנן את כל המערכת כך ששתי השפות יהיו חלק טבעי מהעיצוב.
+8.1 Language Architecture
+שלוש שכבות:
+1. Interface Language.
+2. Learning Language.
+3. Explanation Language.
+לדוגמה:
+- הממשק בעברית.
+- המילה הנלמדת באנגלית.
+- ההסבר בעברית.
+- הדמות מדברת בשתי השפות בהתאם לרמה.
+8.2 RTL/LTR
+כל רכיב חייב לתמוך בשני כיווני טקסט.
+
+דרישות:
+- RTL מלא לממשק עברי.
+- LTR מלא לאנגלית.
+- בידוד כיווניות עבור מילים בודדות.
+- טיפול נכון במספרים.
+- טיפול בסימני פיסוק.
+- תמיכה במילים מעורבות במשפט.
+- Layout משתנה בהתאם לשפה.
+- ללא היפוך שגוי של אייקונים בעלי משמעות כיוונית.
+8.3 Word Card Design
+NEW WORD
+ANIMALS · LEVEL 1
+
+
+
+
+
+
+
+
+
+wallpapers4screen.com
+
+
+DOG
+כֶּלֶב
+/dɔːɡ/
+
+Example sentence
+
+I have a dog.
+
+יש לי כלב.
+
+Listen againהמחשת רכיב עיצובי – לא מסך פונקציונלי.
+הכרטיס חייב להציג את האנגלית כמרכז החוויה ואת העברית כתמיכה, בלי להעמיס.
+8.4 Language Switching
+הילד או ההורה יוכלו לבחור:
+- Hebrew Support – High.
+- Hebrew Support – Medium.
+- English Immersion.
+- English Only.
+הבחירה תשפיע על ההוראות, ההסברים והדיבור, ולא על נכונות התוכן הלימודי.
+
+9. Interaction Design – כל פעולה צריכה להרגיש מושלמת
+9.1 Mouse Experience
+המחשב הוא פלטפורמה מרכזית.
+
+יש לתכנן במיוחד עבור עכבר ומקלדת.
+
+פעולות:
+- Hover.
+- Click.
+- Double click רק במקומות מוצדקים.
+- Drag.
+- Drop.
+- Scroll.
+- Wheel Zoom.
+- Right-click רק אם נדרשת פעולה טבעית וברורה.
+- Keyboard shortcuts.
+9.2 Drag Mechanics
+לכל רכיב נגרר יוגדרו:
+- Drag threshold.
+- Pickup animation.
+- Shadow depth.
+- Pointer tracking.
+- Drop target detection.
+- Snap behavior.
+- Invalid drop response.
+- Cancel behavior.
+- Keyboard alternative.
+יש למנוע מצב שבו קליק רגיל הופך בטעות לגרירה.
+9.3 Cursor Design
+העכבר יישאר טבעי במרבית הממשק.
+
+במקומות מסוימים אפשר להציג:
+- Grab.
+- Grabbing.
+- Pointer.
+- Text.
+- Not allowed.
+אין להחליף את סמן העכבר בכל המסך בדמות מצוירת. זה פוגע בשימושיות.
+9.4 Keyboard Support
+קיצורים אפשריים:
+מקש	פעולה
+Space	הפעלה / בחירה
+Enter	אישור
+Escape	חזרה / ביטול
+Tab	מעבר בין רכיבים
+Arrow Keys	ניווט
+R	השמעת מילה מחדש, כאשר לא מתנגשת עם קלט
+
+הקיצורים חייבים להיות גלויים במקומות הרלוונטיים ולא להתנגש בהקלדה.
+9.5 Touch Support
+כל פעילות שנבנתה לגרירה צריכה להיבדק גם במגע.
+
+אין לבנות ממשק Desktop בלבד ואז להקטין אותו לטאבלט.
+
+10. Screen-by-Screen UI/UX Specification
+כל המסכים הבאים חייבים לקבל עיצוב מלא, כולל מצבי טעינה, Hover, Press, Success, Error ו-Empty State.
+10.1 Splash Screen
+
+
+
+
+
+
+
+
+image.galaxy.ai
+
+
+- הופעת הלוגו.
+- מוזיקת פתיחה קצרה.
+- אנימציית עולם.
+- מעבר חלק למסך המשתמש.
+לא להציג Splash ארוך בכל פתיחה.
+10.2 Player Selection
+
+
+
+
+
+
+
+
+techradar.com
+
+
+- שתי דמויות.
+- שם הילד.
+- תגובת דמות ב-Hover.
+- אנימציית בחירה.
+- טעינת הפרופיל המתאים.
+- ללא ערבוב מידע.
+10.3 Main World
+
+
+
+
+
+
+
+
+app.sparklingstarsacademy.com
+
+
+המסך המרכזי.
+- עולם תלת-ממדי.
+- דמות מלווה.
+- משימה יומית.
+- אזורי למידה.
+- כפתור חזרה.
+- התקדמות.
+- אזורי עולם נגישים.
+10.4 Mission Briefing
+
+
+
+
+
+
+
+
+store.playstation.com
+
+
+לפני כל משימה:
+- הדמות מסבירה מה צריך לעשות.
+- מוצג יעד אחד ברור.
+- מופיעה דוגמה קצרה.
+- הילד יכול לשמוע שוב.
+- מתחילים בלחיצה אחת.
+10.5 Learning Arena
+
+
+
+
+
+
+
+
+parroto.app
+
+
+זהו מסך הלימוד המרכזי.
+- המילה במרכז.
+- תמונה איכותית.
+- כפתור שמע ברור.
+- הוראה קצרה.
+- אפשרות לרמז.
+- אזור תשובות ברור.
+- Progress Indicator קטן.
+- תגובת דמות.
+10.6 Listening Arena
+
+
+
+
+
+
+
+
+decky.cc
+
+
+- כפתור Play גדול.
+- גל קול אנימטיבי.
+- אפשרות Replay.
+- תמונות לבחירה.
+- תצוגת תמלול רק כשמתאים פדגוגית.
+- מצב האזנה חוזרת.
+10.7 Speaking Arena
+
+
+
+
+
+
+
+
+gettalkbuddy.com
+
+
+- דמות מדברת.
+- אנימציית Lip Sync כאשר יש אפשרות טכנית.
+- מיקרופון גדול.
+- מצב הקלטה ברור.
+- זיהוי דיבור.
+- משוב עדין.
+- אפשרות להקליד במקום לדבר.
+10.8 Story Mode
+
+
+
+
+
+
+
+
+nintendo.com
+
+
+- סצנות תלת-ממדיות.
+- קריינות.
+- טקסט באנגלית.
+- תמיכה בעברית.
+- מילים מודגשות.
+- בחירות שמשפיעות על המשך הסיפור.
+- שאלות הבנה.
+- חזרה על מילים.
+10.9 Achievement Room
+
+
+
+
+
+
+
+
+playrecroom.com
+
+
+- אוסף הישגים.
+- תצוגת גביעים.
+- פרסים שנפתחו.
+- פרסים עתידיים.
+- אנימציות פתיחה.
+- היסטוריית הישגים.
+10.10 Parent Dashboard
+
+
+
+
+
+
+
+
+dribbble.com
+
+
+ההורים צריכים ממשק שונה לחלוטין.
+
+לא משחק ולא עולם תלת-ממדי.
+
+עיצוב:
+- נקי.
+- מקצועי.
+- נתונים ברורים.
+- גרפים.
+- מדדי התקדמות.
+- דוחות.
+- שליטה בהגדרות.
+- ניהול תוכן.
+
+11. Technical Design System – איך מממשים את החוויה?
+העיצוב חייב להיות בר-ביצוע ולא רק מרשים בתמונות.
+11.1 טכנולוגיות מומלצות
+שכבה	טכנולוגיה מומלצת	תפקיד
+Frontend	React + TypeScript	ממשק מודולרי
+Styling	CSS Variables + Design Tokens	שפה אחידה
+Motion	GSAP + Motion	אנימציות ומעברים
+3D	Three.js / React Three Fiber	עולמות תלת-ממדיים
+2D Animation	Rive	דמויות ואינטראקציות
+Vector	SVG	אייקונים וגרפיקה
+Audio	Howler.js + Web Audio API	סאונד וניהול ערוצים
+Backend	Google Apps Script	נתונים ולוגיקה
+Database	Google Sheets	שמירת התקדמות
+Media	Google Drive / CDN	נכסי מדיה
+Android	Capacitor	אריזת APK
+
+החלטת ארכיטקטורה חשובה
+לא צריך שכל המסך יהיה תלת-ממדי.
+
+אני ממליץ על Hybrid Game Interface:
+- עולם המשחק: 3D.
+- דמויות: Rive או מודלים תלת-ממדיים בהתאם לצורך.
+- כרטיסיות לימוד: UI דו-ממדי איכותי עם עומק.
+- אנימציות אינטראקציה: Motion / GSAP.
+- אפקטים מיוחדים: Canvas / WebGL.
+- סאונד: מנוע עצמאי.
+כך ניתן לקבל תחושת משחק אמיתית בלי להכביד על כל פעולה.
+11.2 Performance Targets
+המערכת חייבת להיות חלקה גם על מחשבים רגילים.
+מדד	יעד
+UI interaction	תגובה מורגשת מיידית
+Animation	יעד 60 FPS
+High-end devices	אפשרות ל-120 FPS
+Initial loading	יעד עד 3 שניות בסביבת בדיקה מתאימה
+UI transitions	ללא קפיצות או הבהובים
+Audio feedback	השמעה ללא עיכוב מורגש
+Offline lesson	טעינה מתוכן מקומי
+Memory usage	מניעת דליפות זיכרון
+
+אין להקריב שימושיות לטובת גרפיקה.
+11.3 8K Support
+דרישות:
+- תמיכה במסכים ברזולוציות גבוהות.
+- UI וקטורי ככל האפשר.
+- Assets ברזולוציות מתאימות.
+- Responsive rendering.
+- High-DPI support.
+- טקסט חד.
+- תמונות מותאמות לפי גודל תצוגה.
+- טעינה עצלה.
+- Dynamic resolution לאלמנטים תלת-ממדיים.
+8K הוא יעד לתצוגה איכותית, לא דרישה שכל תמונה או טקסטורה יהיו בקובץ 8K.
+
+12. Micro-Interactions – הפרטים הקטנים
+זה הפרק שמבדיל בין מוצר יפה למוצר שמרגיש מקצועי.
+
+יש ליצור ספרייה אחידה של אינטראקציות.
+פעולה	תגובה חזותית	תגובה קולית
+פתיחת כרטיס	כניסה עם עומק	Soft pop
+מעבר על מילה	Highlight עדין	בדרך כלל שקט
+לחיצה על שמע	גל קול פעיל	Pronunciation
+תשובה נכונה	אפקט חיובי	Success cue
+תשובה שגויה	חזרה למצב בחירה	Gentle cue
+גרירה	התרוממות וצל	Pickup
+שחרור מוצלח	Snap animation	Drop
+פתיחת אזור	Camera transition	Discovery
+השלמת משימה	Reward animation	Achievement
+טעינת תוכן	Skeleton / Progress	ללא צליל מיותר
+מעבר בין שפות	שינוי טיפוגרפי וכיווניות	ללא צליל חובה
+חזרה למסך הבית	Camera pullback	Ambient transition
+
+12.1 Loading States
+אסור שהילד יראה מסך לבן או ספינר גנרי במשך כמה שניות.
+
+יש להשתמש ב:
+- Skeletons.
+- טעינת אובייקטים הדרגתית.
+- אנימציית דמות עדינה.
+- הודעת טעינה קצרה.
+- Progress Indicator כאשר יש התקדמות אמיתית שניתן למדוד.
+אסור להציג אחוזי טעינה מומצאים.
+12.2 Empty States
+אם אין משימה חדשה:
+
+הדמות יכולה לומר:
+
+"Great! You're all caught up. Let's explore something new!"
+
+אם אין חיבור:
+
+"Oops! We can't connect right now. Your saved progress is safe."
+
+רק אם הנתונים באמת נשמרו מקומית.
+12.3 Error States
+כל שגיאה חייבת לקבל:
+- הודעה פשוטה.
+- הסבר מתאים לגיל.
+- פעולה אפשרית.
+- מניעת אובדן מידע.
+- אפשרות ניסיון חוזר.
+אין להציג לילדים הודעות טכניות כמו HTTP 500.
+
+13. UX Personalization – ממשק שמתפתח עם הילד
+הממשק צריך לגדול יחד עם אלון ואיתן.
+Level 1 – Beginner
+- יותר תמיכה בעברית.
+- כפתורים גדולים.
+- הוראות קצרות.
+- תמונות ברורות.
+- דיבור איטי.
+- פחות אפשרויות בכל מסך.
+Level 2 – Developing
+- יותר אנגלית.
+- פחות תרגומים.
+- משפטים קצרים.
+- יותר פעולות עצמאיות.
+- אתגרים מגוונים.
+Level 3 – Confident
+- ממשק עשיר יותר באנגלית.
+- פחות תמיכה בעברית.
+- שיחות ארוכות יותר.
+- סיפורים מורכבים.
+- משימות פתוחות.
+Level 4 – Advanced
+- אנגלית כממשק עיקרי בחלק מפעילויות הלמידה.
+- משימות מורכבות.
+- הבנת הוראות ארוכות.
+- כתיבה עצמאית.
+- שיחות וסימולציות.
+חשוב: שינוי הממשק חייב להתבסס על מיומנויות בפועל, ולא רק על מספר המילים שנלמדו.
+
+14. Accessibility & Comfort
+חוויית משחק איכותית חייבת להיות נגישה.
+
+דרישות:
+- אפשרות להנמיך או להשתיק סאונד.
+- אפשרות להפסיק מוזיקת רקע.
+- שליטה נפרדת בעוצמת הדיבור.
+- Reduced Motion.
+- אפשרות לבטל אפקטים חזותיים חזקים.
+- ניגודיות מספקת.
+- טקסטים קריאים.
+- תמיכה במקלדת.
+- ללא תלות בצבע בלבד.
+- ללא הבהובים מסוכנים.
+- ללא מגבלת זמן מיותרת.
+- אפשרות לחזור על הוראות.
+יש להתייחס ל-WCAG 2.2 כבסיס נגישות, לרבות התאמות לאנימציה, תנועה, מדיה וממשקי קלט. 
+W3C+1
+
+
+גם מבחינת סאונד חשוב להבין שלא כל לחיצה צריכה להישמע. שקט הוא חלק מתכנון הסאונד, והוא מאפשר לצלילים החשובים באמת לבלוט. 
+Google Design
+
+
+15. Design Tokens – מערכת עיצוב מרכזית
+Claude חייב ליצור מערכת עיצוב מסודרת ולא להגדיר ערכים ידנית בכל רכיב.
+
+יש ליצור קובץ מרכזי:
+
+design-tokens.ts
+
+הוא יכיל:
+- Colors.
+- Typography.
+- Spacing.
+- Border Radius.
+- Shadows.
+- Elevation.
+- Motion Duration.
+- Easing.
+- Sound IDs.
+- Z-index.
+- Responsive Breakpoints.
+- RTL Rules.
+- Interaction States.
+כל רכיב במערכת ישתמש באותם Tokens.
+
+שינוי עיצובי אחד צריך להיות מסוגל להשפיע על המערכת כולה בצורה מבוקרת.
+
+16. Design QA – בדיקות חובה
+אין לאשר מסך רק כי הוא נראה יפה בצילום מסך.
+
+כל מסך חייב לעבור בדיקות אינטראקציה.
+בדיקות עיצוב
+- האם ברור לילד מה לעשות?
+- האם יש היררכיה חזותית?
+- האם האנגלית קריאה?
+- האם העברית מיושרת נכון?
+- האם הדמות מגיבה באופן טבעי?
+- האם האנימציה מהירה מספיק?
+- האם יש עומס חזותי?
+- האם הסאונד מתאים?
+- האם אפשר להשתמש ללא קול?
+- האם הפעולה ברורה גם ללא אנימציה?
+בדיקות מכשירים
+- Windows Desktop.
+- Chrome.
+- Edge.
+- מסך Full HD.
+- מסך 4K.
+- מסך 8K.
+- Android Tablet.
+- Android Phone.
+בדיקות חוויית משתמש אמיתיות
+יש לבצע בדיקות עם כל אחד מהילדים בנפרד.
+
+לבדוק:
+1. האם הם מבינים לבד כיצד להתחיל?
+2. האם הם יודעים מה לעשות ללא הסבר מהורה?
+3. האם הם מצליחים לגרור ולשחרר?
+4. האם הם מבינים את המשוב?
+5. האם הם יודעים להפעיל שמע?
+6. האם הם יודעים לחזור למסך הבית?
+7. האם הם רוצים להמשיך ללמוד?
+אין להסיק שילד נהנה רק מכך שהוא מבלה זמן מול המסך. צריך לבדוק גם הבנה, עצמאות והתקדמות.
+
+17. Definition of Done – תנאי השלמה
+Claude אינו רשאי להגדיר את שכבת העיצוב כשלמה עד שכל הדרישות הבאות מתקיימות.
+Design Completion Checklist
+0/17
+
+
+
+[ ] נוצר Design System מלא עם Tokens
+[ ] נוצרה שפה גרפית מקורית ועקבית
+[ ] העולם המרכזי כולל אינטראקציות חיות
+[ ] נוצרה מערכת דמויות עם מצבי אנימציה
+[ ] כל הכפתורים כוללים Hover, Press ו-Focus
+[ ] Drag & Drop פועל עם Mouse ו-Touch
+[ ] כל הפעילויות כוללות משוב חזותי
+[ ] נבנתה ספריית Sound Effects מסודרת
+[ ] קיימת מערכת שליטה בעוצמות סאונד
+[ ] קיימת מערכת Voice דו-לשונית
+[ ] קיימת תמיכה מלאה ב-RTL ו-LTR
+[ ] נבנו כל המסכים שהוגדרו ב-PRD
+[ ] קיימים מצבי Loading, Empty ו-Error
+[ ] קיימת התאמה למחשב ולטאבלט
+[ ] נבדקו ביצועים במכשירים רגילים
+[ ] קיימת תמיכה ב-Reduced Motion
+[ ] העיצוב נבדק עם אלון ואיתן בנפרד
+
+
+18. הוראות מיוחדות ל-Claude Code
+החלק הזה הוא קריטי. הוא מונע מקלוד לפרש את ה-PRD כבקשה להוסיף כמה אפקטים למסך.
+
+
+
+# CLAUDE CODE – DESIGN EXECUTION DIRECTIVE
+
+You are responsible for implementing the complete visual and interaction experience of ENGLISH ADVENTURE.
+
+You are not being asked to create a conventional educational website.
+
+You are building a premium, game-grade, bilingual educational experience for children.
+
+## NON-NEGOTIABLE DESIGN RULES
+
+1. Never use outdated animation patterns or generic educational website templates.
+2. Never substitute emoji for professional illustrations.
+3. Never use generic CSS hover effects as the entire interaction system.
+4. Never use arbitrary sound effects.
+5. Never add animation without a defined interaction purpose.
+6. Never sacrifice readability for visual effects.
+7. Never sacrifice performance for decorative 3D.
+8. Never break Hebrew RTL or English LTR.
+9. Never remove existing application functionality.
+10. Never implement fake interactions that only look functional.
+
+## IMPLEMENTATION PROCESS
+
+### Stage 1 – Repository inspection
+
+Inspect the complete existing project.
+
+Identify:
+- Current frontend architecture.
+- Existing components.
+- Existing styles.
+- Existing assets.
+- Existing application routes.
+- Existing backend connections.
+- Existing functionality.
+
+Do not overwrite working files.
+
+### Stage 2 – Design architecture
+
+Create:
+- DESIGN_SYSTEM.md
+- MOTION_SYSTEM.md
+- SOUND_DESIGN.md
+- BILINGUAL_UX.md
+- COMPONENT_LIBRARY.md
+- DESIGN_QA.md
+
+Define the design tokens and component architecture before implementing the full interface.
+
+### Stage 3 – Visual direction
+
+Create the visual foundation.
+
+Define:
+- Original art direction.
+- Color system.
+- Typography.
+- Materials.
+- Lighting.
+- Shadows.
+- Depth.
+- Character identity.
+- World design.
+- Interaction patterns.
+
+### Stage 4 – Build a representative vertical slice
+
+Before implementing every screen, build one fully polished learning experience that includes:
+
+- Main environment.
+- Character interaction.
+- One learning activity.
+- Word card.
+- Audio playback.
+- Drag and drop.
+- Correct answer feedback.
+- Incorrect answer feedback.
+- Sound effects.
+- Hebrew and English support.
+- Progress persistence.
+
+The vertical slice must be fully functional, not a static prototype.
+
+### Stage 5 – Expand the design system
+
+Once the vertical slice is approved, reuse the design system across all remaining screens.
+
+### Stage 6 – Quality assurance
+
+Test all interactions, animations, sounds, responsive layouts, accessibility and performance.
+
+## VISUAL QUALITY STANDARD
+
+Every screen must look like part of the same premium game.
+
+The product must feel:
+- Modern.
+- Immersive.
+- Responsive.
+- Alive.
+- Polished.
+- Intuitive.
+- Professional.
+
+Use modern interaction patterns, carefully designed animation, layered environments and original assets.
+
+## ASSET QUALITY
+
+Maintain an organized media library.
+
+Never leave placeholder illustrations in a production-ready screen.
+
+Never reference missing assets.
+
+Never invent audio file paths.
+
+Maintain asset licensing and attribution metadata.
+
+## SOUND REQUIREMENTS
+
+Every sound must have a documented purpose and ID.
+
+Prevent overlapping voice playback.
+
+Prioritize learning audio over background music.
+
+Allow sound controls at all times.
+
+## RESPONSIVE REQUIREMENTS
+
+Desktop and Android tablet must both receive intentional designs.
+
+Do not simply scale down desktop layouts.
+
+Support mouse, keyboard and touch.
+
+## DEVELOPMENT SAFETY
+
+- Preserve existing functionality.
+- Keep GitHub as the source of truth.
+- Work incrementally.
+- Test every meaningful change.
+- Do not claim completion without verification.
+- Document all architectural changes.
+- Maintain working checkpoints.
+
+## FINAL REQUIREMENT
+
+Do not confuse visual complexity with quality.
+
+The objective is to create a coherent, deeply polished, interactive world in which every animation, sound, character reaction and interface element contributes to a seamless learning experience.
+
+Build a real product, not a collection of attractive mockups.
+
+19. סדר הביצוע שאני ממליץ עליו
+לא הייתי נותן לקלוד לפתח את כל העיצוב במכה אחת. כך קשה מאוד לזהות בעיות ולשמור על איכות.
+1. שלב ראשון – Art Direction
+   
+   קובעים את המראה של העולם, הדמויות, התאורה, הצבעים והטיפוגרפיה.
+2. שלב שני – Main World
+   
+   בונים עולם ראשי אינטראקטיבי, עם תנועת מצלמה, Hover ותגובות דמות.
+3. שלב שלישי – Learning Arena
+   
+   בונים מסך לימוד אחד ברמה הגבוהה ביותר, כולל Drag & Drop, אנימציות, סאונד והגייה.
+4. שלב רביעי – Audio & Voice
+   
+   בונים ספריית סאונד, דיבור דו-לשוני ומערכת ניהול קול.
+5. שלב חמישי – הרחבת המסכים
+   
+   מעבירים את אותה שפה עיצובית לכל יתר המערכת.
+6. שלב שישי – בדיקות אמיתיות
+   
+   בודקים את המוצר במחשב ובטאבלט עם הילדים ומשפרים לפי ההתנהגות בפועל.
+20. ההחלטה העיצובית החשובה ביותר שלי
+אני ממליץ לא לבנות משחק תלת-ממדי כבד שבו כל פעולה מחייבת מעבר בין סצנות.
+
+הייתי בונה Living Game World: עולם תלת-ממדי עשיר שמשמש מעטפת חיה, ובתוכו ממשק לימוד מהיר, מדויק ונוח.
+
+כך נקבל את שני העולמות:
+- הילד מרגיש שהוא משחק במשחק מחשב.
+- הלמידה עצמה נשארת מהירה, ברורה ואפקטיבית.
+העיצוב צריך להרגיש כמו מוצר פרימיום של 2027, אבל להיות נוח יותר ממערכת לימוד רגילה ולא מורכב יותר.
+
+המשפט שצריך להוביל את כל עבודת העיצוב:
+
+Every interaction is an experience. Every sound has a purpose. Every animation tells a story. Every screen makes learning feel like an adventure.
+
+

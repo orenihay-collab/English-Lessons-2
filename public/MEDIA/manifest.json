@@ -1,0 +1,108 @@
+{
+  "project": "English Adventure",
+  "version": "1.0.0",
+  "repository": "https://github.com/orenihay-collab/English-Lessons-2",
+  "googleDriveRootFolder": "ENGLISH_ADVENTURE_MEDIA",
+  "folderStructure": [
+    "MEDIA/characters/",
+    "MEDIA/avatars/",
+    "MEDIA/backgrounds/",
+    "MEDIA/worlds/",
+    "MEDIA/vocabulary/animals/",
+    "MEDIA/vocabulary/food/",
+    "MEDIA/vocabulary/transport/",
+    "MEDIA/vocabulary/school/",
+    "MEDIA/vocabulary/emotions/",
+    "MEDIA/vocabulary/objects/",
+    "MEDIA/audio/pronunciation/",
+    "MEDIA/audio/sfx/",
+    "MEDIA/stories/",
+    "MEDIA/animations/",
+    "MEDIA/achievements/",
+    "MEDIA/UI/"
+  ],
+  "generatedAssets": [
+    {
+      "media_id": "world_adventure_map",
+      "media_type": "image/jpeg",
+      "workspace_path": "src/assets/images/world_adventure_map_1796486628807.jpg",
+      "drive_target_folder": "MEDIA/worlds/",
+      "aspect_ratio": "16:9",
+      "usage": "Interactive 3D stylized archipelago map with 6 islands",
+      "license": "Original Generated Asset — Private Family Use"
+    },
+    {
+      "media_id": "avatar_alon",
+      "media_type": "image/jpeg",
+      "workspace_path": "src/assets/images/avatar_alon_1796486628766.jpg",
+      "drive_target_folder": "MEDIA/avatars/",
+      "aspect_ratio": "1:1",
+      "usage": "Alon (Grade 4) independent profile portrait",
+      "license": "Original Generated Asset — Private Family Use"
+    },
+    {
+      "media_id": "avatar_eitan",
+      "media_type": "image/jpeg",
+      "workspace_path": "src/assets/images/avatar_eitan_1796486632324.jpg",
+      "drive_target_folder": "MEDIA/avatars/",
+      "aspect_ratio": "1:1",
+      "usage": "Eitan (Grade 2) independent profile portrait",
+      "license": "Original Generated Asset — Private Family Use"
+    },
+    {
+      "media_id": "companion_owl_navi",
+      "media_type": "image/jpeg",
+      "workspace_path": "src/assets/images/companion_owl_navi_1796486632849.jpg",
+      "drive_target_folder": "MEDIA/characters/",
+      "aspect_ratio": "1:1",
+      "usage": "Navi the Adventure Owl — 10-state interactive companion",
+      "license": "Original Generated Asset — Private Family Use"
+    },
+    {
+      "media_id": "scene_food_city",
+      "media_type": "image/jpeg",
+      "workspace_path": "src/assets/images/scene_food_city_1796486633085.jpg",
+      "drive_target_folder": "MEDIA/backgrounds/",
+      "aspect_ratio": "16:9",
+      "usage": "Food City Gelateria & Supermarket real-life simulation backdrop",
+      "license": "Original Generated Asset — Private Family Use"
+    },
+    {
+      "media_id": "scene_animal_kingdom",
+      "media_type": "image/jpeg",
+      "workspace_path": "src/assets/images/scene_animal_kingdom_1796486633441.jpg",
+      "drive_target_folder": "MEDIA/stories/",
+      "aspect_ratio": "16:9",
+      "usage": "Animal Kingdom interactive story & sanctuary meadow scene",
+      "license": "Original Generated Asset — Private Family Use"
+    }
+  ],
+  "svgLibrary": {
+    "source": "src/components/VocabIllustration.tsx",
+    "targetFolder": "MEDIA/vocabulary/",
+    "count": 32,
+    "note": "Scalable 8K-ready vector illustrations for all vocabulary categories with zero emoji substitutions."
+  },
+  "soundLibrary": {
+    "engine": "src/engines/soundEngine.ts",
+    "technology": "Web Audio API procedural sound synthesis (zero external MP3 failures)",
+    "soundIds": [
+      "ui_hover",
+      "ui_click",
+      "ui_open",
+      "ui_close",
+      "drag_pickup",
+      "drag_hover",
+      "drag_drop",
+      "answer_correct",
+      "answer_wrong",
+      "hint",
+      "word_reveal",
+      "lesson_complete",
+      "achievement",
+      "world_unlock",
+      "transition",
+      "notification"
+    ]
+  }
+}
