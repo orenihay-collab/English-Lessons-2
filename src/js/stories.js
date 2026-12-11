@@ -1,0 +1,104 @@
+/* English Adventure 3.0 — interactive stories (reading) + real-life dialogs (speaking/usage) */
+(function(){
+var UI=EA.UI,h=UI.h,ic=UI.ic,E=EA.Engine,V=EA.Voice,S=EA.Store;
+var LOOK={};EA.VOCAB.forEach(function(w){if(!/\s/.test(w.en))LOOK[w.en.toLowerCase()]=w;});
+function lookup(tok){var t=tok.toLowerCase().replace(/[^a-z']/g,'');return LOOK[t]||LOOK[t.replace(/s$/,'')]||LOOK[t.replace(/es$/,'')]||null;}
+function karaoke(text,onTap){var k=h('div',{class:'karaoke'});text.split(' ').forEach(function(x){var w=lookup(x);k.appendChild(h('span',{class:w?'tw':'',onclick:function(){V.speak(x.replace(/[^A-Za-z']/g,''),'en');if(w&&onTap)onTap(w);}},x));k.appendChild(document.createTextNode(' '));});return k;}
+function play(k,text,slow){V.speak(text,'en',{slow:slow,onWord:function(i){Array.from(k.children).forEach(function(c,j){c.classList.toggle('hl',j===i);});},onEnd:function(){Array.from(k.children).forEach(function(c){c.classList.remove('hl');});}});}
+
+UI.screens.read=function(r){
+  var s=UI.kid();
+  UI.page(r,'read',function(w){
+    w.appendChild(h('h1',{},'סיפורים'));w.appendChild(h('p',{class:'mute mt'},'כל משפט מוקרא באנגלית — אפשר ללחוץ על כל מילה מסומנת כדי לשמוע ולראות תרגום.'));
+    var g=h('div',{class:'grid g3 mt2'});
+    EA.STORIES.forEach(function(st){var wd=EA.WORLDS.find(function(x){return x.id===st.world;}),done=s.stories[st.id];
+      g.appendChild(h('button',{class:'tile',onclick:function(){EA.sfx('open');UI.go('story',{id:st.id});}},
+        h('div',{class:'row between'},h('span',{html:EA.art(wd.art,'',wd.en).replace('<svg','<svg style="width:52px;height:52px"')}),done!=null?h('span',{class:'pill',style:'color:#86efac'},ic('check'),done+'/3'):h('span',{class:'pill'},'רמה '+st.level)),
+        h('b',{style:'font-size:1.15rem'},st.he),h('span',{class:'en small mute',style:'text-align:left'},st.en),h('span',{class:'small mute'},st.lines.length+' משפטים · '+st.q.length+' שאלות')));});
+    w.appendChild(g);
+  });
+};
+UI.screens.story=function(r,p){
+  var s=UI.kid(),st=EA.STORIES.find(function(x){return x.id===p.id;}),i=0,showHe=s.hebrewSupport!=='low';
+  UI.page(r,'read',function(w){
+    var box=h('div',{class:'stage'});w.appendChild(h('div',{class:'row between mb'},h('button',{class:'btn ghost sm',onclick:function(){UI.go('read');}},ic('back'),'לסיפורים'),h('h2',{},st.he)));w.appendChild(box);
+    var info=h('div',{class:'small',style:'min-height:28px;margin-top:10px'});
+    function page(){
+      box.innerHTML='';var L=st.lines[i];
+      box.appendChild(UI.instr('קראו והקשיבו · משפט '+(i+1)+' מתוך '+st.lines.length,st.en,h('button',{class:'spk',onclick:function(){showHe=!showHe;page();}},showHe?'הסתר עברית':'הצג עברית')));
+      var k=karaoke(L.en,function(wd){info.innerHTML='';info.appendChild(h('span',{},h('b',{class:'en'},wd.en),' = ',h('b',{},wd.he)));});
+      box.appendChild(h('div',{style:'padding:20px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0'},k,showHe?h('p',{class:'mute mt'},L.he):null,info));
+      box.appendChild(h('div',{class:'row wrapf mt',style:'gap:8px'},h('button',{class:'btn pri',onclick:function(){play(k,L.en);}},ic('play'),'הקרא'),h('button',{class:'btn lite',onclick:function(){play(k,L.en,true);}},ic('snail'),'לאט'),
+        E.canSpeak(s)?h('button',{class:'btn lite',onclick:function(){var b=this;b.disabled=true;info.textContent='מקשיבים — קראו את המשפט בקול...';V.listen(L.en,function(t,sc){b.disabled=false;info.innerHTML=sc>=65?'<b style="color:#15803d">קריאה נהדרת! '+sc+'%</b>':'שמעתי '+sc+'% מהמשפט — נסו שוב, לאט וברור.';if(sc>=65){EA.sfx('ok');s.counters.speaks=(s.counters.speaks||0)+1;S.save(s.id);}},function(){b.disabled=false;info.textContent='המיקרופון לא זמין כרגע.';});}},ic('mic'),'אני קורא בקול'):null,
+        h('div',{class:'grow'}),
+        i>0?h('button',{class:'btn lite',onclick:function(){i--;page();}},'הקודם'):null,
+        h('button',{class:'btn go',onclick:function(){i++;if(i<st.lines.length)page();else quiz();}},i+1<st.lines.length?'הבא':'לשאלות',ic('back'))));
+      setTimeout(function(){play(k,L.en);},250);
+    }
+    function quiz(){
+      var qi=0,score=0;
+      function q(){
+        box.innerHTML='';var Q=st.q[qi];
+        box.appendChild(UI.instr(Q.he,Q.en));
+        var g=h('div',{class:'choices'}),locked=false;
+        Q.a.map(function(t,j){return {t:t,j:j};}).forEach(function(o){var b=h('button',{class:'choice'},h('span',{class:'en hw'},o.t));b.onclick=function(){if(locked)return;locked=true;var ok=o.j===Q.ok;if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)g.children[Q.ok].classList.add('ok');EA.sfx(ok?'ok':'no');V.speak(Q.a[Q.ok],'en');
+          setTimeout(function(){qi++;if(qi<st.q.length)q();else end();},1300);};g.appendChild(b);});
+        box.appendChild(g);setTimeout(function(){V.speak(Q.en,'en');},200);
+      }
+      function end(){
+        var prev=s.stories[st.id];s.stories[st.id]=Math.max(prev||0,score);
+        st.words.forEach(function(id){var wd=EA.WORD[id];if(wd&&E.ws(s,id)&&E.ws(s,id).st>0)E.record(s,wd,'story',{ok:score>=2});});
+        s.xp+=score*8;E.checkBadges(s);S.save(s.id);EA.sfx('win');UI.confetti();
+        box.innerHTML='';box.appendChild(h('div',{class:'col center',style:'align-items:center'},h('div',{html:EA.navi('cheer')}),h('h1',{style:'color:#1b1f4b'},'סיימת את הסיפור!'),h('p',{},'ענית נכון על '+score+' מתוך '+st.q.length+' שאלות'),
+          h('div',{class:'row'},h('button',{class:'btn go',onclick:function(){UI.go('read');}},'לסיפור הבא'),h('button',{class:'btn lite',onclick:function(){i=0;page();}},ic('refresh'),'לקרוא שוב'))));
+      }
+      q();
+    }
+    page();
+  });
+};
+
+/* ---------- dialogs ---------- */
+UI.screens.talk=function(r){
+  var s=UI.kid();
+  UI.page(r,'talk',function(w){
+    w.appendChild(h('h1',{},'שיחות אמיתיות'));w.appendChild(h('p',{class:'mute mt'},'מתרגלים מצבים מהחיים: להזמין, להכיר, לשאול דרך. אפשר גם לענות בקול!'));
+    var g=h('div',{class:'grid g2 mt2'});
+    EA.DIALOGS.forEach(function(d){var wd=EA.WORLDS.find(function(x){return x.id===d.world;});
+      g.appendChild(h('button',{class:'tile',onclick:function(){EA.sfx('open');UI.go('dialog',{id:d.id});}},h('div',{class:'row'},h('span',{html:EA.art(wd.art,'',wd.en).replace('<svg','<svg style="width:52px;height:52px"')}),h('div',{class:'grow'},h('b',{style:'font-size:1.1rem'},d.he),h('div',{class:'en small mute'},d.en)),s.dialogs[d.id]?h('span',{class:'pill',style:'color:#86efac'},ic('check'),'הושלם'):null),h('span',{class:'small mute'},'עם '+d.npcHe+' · '+d.steps.length+' שלבים')));});
+    w.appendChild(g);
+  });
+};
+UI.screens.dialog=function(r,p){
+  var s=UI.kid(),d=EA.DIALOGS.find(function(x){return x.id===p.id;}),i=0,good=0;
+  UI.page(r,'talk',function(w){
+    var box=h('div',{class:'stage'});w.appendChild(h('div',{class:'row between mb'},h('button',{class:'btn ghost sm',onclick:function(){UI.go('talk');}},ic('back'),'לשיחות'),h('h2',{},d.he)));w.appendChild(box);
+    var chat=h('div',{class:'col',style:'gap:12px'});
+    function bub(who,en,he){var me=who==='me';return h('div',{style:'align-self:'+(me?'flex-start':'flex-end')+';max-width:82%;padding:12px 16px;border-radius:18px;'+(me?'background:#1b1f4b;color:#fff':'background:#e0f2fe;color:#0c4a6e')},h('div',{class:'tiny',style:'opacity:.7'},me?s.nameHe:d.npcHe),h('div',{class:'en b',style:'text-align:left'},en),he?h('div',{class:'small',style:'opacity:.8'},he):null);}
+    box.appendChild(chat);var area=h('div',{class:'mt'});box.appendChild(area);
+    function step(){
+      var St=d.steps[i];chat.appendChild(bub('npc',St.npc,s.hebrewSupport!=='low'?St.npcHe:''));V.speak(St.npc,'en');
+      area.innerHTML='';area.appendChild(UI.instr('המשימה: '+St.goal,'Choose the best answer'));
+      var opts=E.shuffle(St.opts.map(function(o){return {en:o.en.replace('{name}',s.name),ok:o.ok};}));var locked=false,tries=0;
+      var g=h('div',{class:'col'});
+      opts.forEach(function(o){var b=h('button',{class:'choice',style:'flex-direction:row;justify-content:space-between'},h('span',{class:'en',style:'text-align:left'},o.en),h('span',{class:'spk en',onclick:function(e){e.stopPropagation();V.speak(o.en,'en');}},ic('vol')));
+        b.onclick=function(){if(locked)return;tries++;if(o.ok){locked=true;b.classList.add('ok');if(tries===1)good++;EA.sfx('ok');chat.appendChild(bub('me',o.en));V.speak(o.en,'en');sayIt(o.en);}else{b.classList.add('no');b.disabled=true;EA.sfx('no');UI.toast('זה לא מתאים לשיחה — נסו תשובה אחרת');}};g.appendChild(b);});
+      area.appendChild(g);
+    }
+    function sayIt(line){
+      area.innerHTML='';var res=h('div',{class:'small'});
+      var cont=h('button',{class:'btn go',onclick:function(){i++;if(i<d.steps.length)step();else end();}},i+1<d.steps.length?'המשך בשיחה':'סיום השיחה',ic('back'));
+      if(E.canSpeak(s)){var mic=h('button',{class:'mic',style:'width:72px;height:72px'},ic('mic'));mic.onclick=function(){mic.classList.add('on');V.listen(line,function(t,sc){mic.classList.remove('on');if(sc>=65){res.innerHTML='<b style="color:#15803d">אמרת את זה מצוין! '+sc+'%</b>';EA.sfx('ok');s.counters.speaks=(s.counters.speaks||0)+1;S.save(s.id);}else res.textContent='שמעתי '+sc+'% — נסו שוב, או המשיכו.';},function(){mic.classList.remove('on');res.textContent='המיקרופון לא זמין.';});};
+        area.appendChild(h('div',{class:'row wrapf',style:'gap:14px'},mic,h('div',{class:'grow'},h('b',{},'בונוס: אמרו את התשובה בקול'),res),cont));}
+      else area.appendChild(h('div',{class:'row'},h('div',{class:'grow'}),cont));
+    }
+    function end(){
+      s.dialogs[d.id]=Math.max(s.dialogs[d.id]||0,good);
+      d.words.forEach(function(id){var wd=EA.WORD[id];if(wd&&E.ws(s,id)&&E.ws(s,id).st>0)E.record(s,wd,'dialog',{ok:good===d.steps.length});});
+      s.xp+=20+good*5;E.checkBadges(s);S.save(s.id);EA.sfx('win');UI.confetti();
+      area.innerHTML='';area.appendChild(h('div',{class:'col center',style:'align-items:center'},h('div',{html:EA.navi('cheer')}),h('h2',{style:'color:#1b1f4b'},'שיחה מצוינת!'),h('p',{},good+' מתוך '+d.steps.length+' תשובות בניסיון הראשון'),h('button',{class:'btn go',onclick:function(){UI.go('talk');}},'לשיחה הבאה')));
+    }
+    step();
+  });
+};
+})();

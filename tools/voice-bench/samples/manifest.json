@@ -1,0 +1,2958 @@
+{
+ "generated": "2026-12-11T10:24:26.375Z",
+ "engine": "Microsoft Azure Neural TTS (audition via Edge Read Aloud)",
+ "items": [
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AnaNeural/en1.mp3",
+   "bytes": 63360
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AnaNeural/en1_slow.mp3",
+   "bytes": 78912
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AnaNeural/en2.mp3",
+   "bytes": 48672
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AnaNeural/en2_slow.mp3",
+   "bytes": 60768
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AnaNeural/en3.mp3",
+   "bytes": 52416
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AnaNeural/en3_slow.mp3",
+   "bytes": 65376
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AnaNeural/en4.mp3",
+   "bytes": 44640
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AnaNeural/en4_slow.mp3",
+   "bytes": 55584
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AnaNeural/en5.mp3",
+   "bytes": 42912
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AnaNeural/en5_slow.mp3",
+   "bytes": 53280
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AnaNeural/en6.mp3",
+   "bytes": 36576
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AnaNeural/en6_slow.mp3",
+   "bytes": 45504
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AnaNeural/en7.mp3",
+   "bytes": 42912
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AnaNeural/en7_slow.mp3",
+   "bytes": 53568
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-AnaNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-AnaNeural/w_adventure_slow.mp3",
+   "bytes": 26208
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-AnaNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-AnaNeural/w_beautiful_slow.mp3",
+   "bytes": 25920
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-AnaNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-AnaNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-AnaNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-AnaNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-AnaNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-AnaNeural/w_school_slow.mp3",
+   "bytes": 23616
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-AnaNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-AnaNeural/w_sheep_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-AnaNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-AnaNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-AnaNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-AnaNeural/w_three_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-AnaNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-AnaNeural/w_world_slow.mp3",
+   "bytes": 23040
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-AnaNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AnaNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-AnaNeural/w_yellow_slow.mp3",
+   "bytes": 23040
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he1",
+   "slow": false,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/en-US-AndrewMultilingualNeural/he1.mp3",
+   "bytes": 44352
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he1",
+   "slow": true,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/en-US-AndrewMultilingualNeural/he1_slow.mp3",
+   "bytes": 55872
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he2",
+   "slow": false,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he2.mp3",
+   "bytes": 34272
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he2",
+   "slow": true,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he2_slow.mp3",
+   "bytes": 42336
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he3",
+   "slow": false,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he3.mp3",
+   "bytes": 37440
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he3",
+   "slow": true,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he3_slow.mp3",
+   "bytes": 46944
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he4",
+   "slow": false,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he4.mp3",
+   "bytes": 38304
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he4",
+   "slow": true,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he4_slow.mp3",
+   "bytes": 48960
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he5",
+   "slow": false,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he5.mp3",
+   "bytes": 42336
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he5",
+   "slow": true,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he5_slow.mp3",
+   "bytes": 51264
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he6",
+   "slow": false,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/en-US-AndrewMultilingualNeural/he6.mp3",
+   "bytes": 31392
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he6",
+   "slow": true,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/en-US-AndrewMultilingualNeural/he6_slow.mp3",
+   "bytes": 40320
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he7",
+   "slow": false,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he7.mp3",
+   "bytes": 46656
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AndrewMultilingualNeural",
+   "id": "he7",
+   "slow": true,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/en-US-AndrewMultilingualNeural/he7_slow.mp3",
+   "bytes": 53568
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AndrewNeural/en1.mp3",
+   "bytes": 39744
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AndrewNeural/en1_slow.mp3",
+   "bytes": 49536
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AndrewNeural/en2.mp3",
+   "bytes": 33408
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AndrewNeural/en2_slow.mp3",
+   "bytes": 41472
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AndrewNeural/en3.mp3",
+   "bytes": 34272
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AndrewNeural/en3_slow.mp3",
+   "bytes": 42624
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AndrewNeural/en4.mp3",
+   "bytes": 31680
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AndrewNeural/en4_slow.mp3",
+   "bytes": 39456
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AndrewNeural/en5.mp3",
+   "bytes": 31968
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AndrewNeural/en5_slow.mp3",
+   "bytes": 39744
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AndrewNeural/en6.mp3",
+   "bytes": 23904
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AndrewNeural/en6_slow.mp3",
+   "bytes": 29664
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AndrewNeural/en7.mp3",
+   "bytes": 28512
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AndrewNeural/en7_slow.mp3",
+   "bytes": 35712
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-AndrewNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-AndrewNeural/w_adventure_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-AndrewNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-AndrewNeural/w_beautiful_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-AndrewNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-AndrewNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-AndrewNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-AndrewNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-AndrewNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-AndrewNeural/w_school_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-AndrewNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-AndrewNeural/w_sheep_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-AndrewNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-AndrewNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-AndrewNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-AndrewNeural/w_three_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-AndrewNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-AndrewNeural/w_world_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-AndrewNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AndrewNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-AndrewNeural/w_yellow_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AriaNeural/en1.mp3",
+   "bytes": 55872
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AriaNeural/en1_slow.mp3",
+   "bytes": 69408
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AriaNeural/en2.mp3",
+   "bytes": 43488
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AriaNeural/en2_slow.mp3",
+   "bytes": 54432
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AriaNeural/en3.mp3",
+   "bytes": 50688
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AriaNeural/en3_slow.mp3",
+   "bytes": 63360
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AriaNeural/en4.mp3",
+   "bytes": 40320
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AriaNeural/en4_slow.mp3",
+   "bytes": 50112
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AriaNeural/en5.mp3",
+   "bytes": 40032
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AriaNeural/en5_slow.mp3",
+   "bytes": 50112
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AriaNeural/en6.mp3",
+   "bytes": 33984
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AriaNeural/en6_slow.mp3",
+   "bytes": 42336
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AriaNeural/en7.mp3",
+   "bytes": 37440
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AriaNeural/en7_slow.mp3",
+   "bytes": 46368
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-AriaNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-AriaNeural/w_adventure_slow.mp3",
+   "bytes": 25920
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-AriaNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-AriaNeural/w_beautiful_slow.mp3",
+   "bytes": 25056
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-AriaNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-AriaNeural/w_cat_slow.mp3",
+   "bytes": 22752
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-AriaNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-AriaNeural/w_dog_slow.mp3",
+   "bytes": 23040
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-AriaNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-AriaNeural/w_school_slow.mp3",
+   "bytes": 25344
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-AriaNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-AriaNeural/w_sheep_slow.mp3",
+   "bytes": 24192
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-AriaNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-AriaNeural/w_ship_slow.mp3",
+   "bytes": 23904
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-AriaNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-AriaNeural/w_three_slow.mp3",
+   "bytes": 23040
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-AriaNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-AriaNeural/w_world_slow.mp3",
+   "bytes": 23904
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-AriaNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AriaNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-AriaNeural/w_yellow_slow.mp3",
+   "bytes": 23904
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he1",
+   "slow": false,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/en-US-AvaMultilingualNeural/he1.mp3",
+   "bytes": 38304
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he1",
+   "slow": true,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/en-US-AvaMultilingualNeural/he1_slow.mp3",
+   "bytes": 47520
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he2",
+   "slow": false,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/en-US-AvaMultilingualNeural/he2.mp3",
+   "bytes": 29952
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he2",
+   "slow": true,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/en-US-AvaMultilingualNeural/he2_slow.mp3",
+   "bytes": 37152
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he3",
+   "slow": false,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/en-US-AvaMultilingualNeural/he3.mp3",
+   "bytes": 37152
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he3",
+   "slow": true,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/en-US-AvaMultilingualNeural/he3_slow.mp3",
+   "bytes": 44352
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he4",
+   "slow": false,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/en-US-AvaMultilingualNeural/he4.mp3",
+   "bytes": 33696
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he4",
+   "slow": true,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/en-US-AvaMultilingualNeural/he4_slow.mp3",
+   "bytes": 40608
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he5",
+   "slow": false,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/en-US-AvaMultilingualNeural/he5.mp3",
+   "bytes": 34560
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he5",
+   "slow": true,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/en-US-AvaMultilingualNeural/he5_slow.mp3",
+   "bytes": 46368
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he6",
+   "slow": false,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/en-US-AvaMultilingualNeural/he6.mp3",
+   "bytes": 30240
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he6",
+   "slow": true,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/en-US-AvaMultilingualNeural/he6_slow.mp3",
+   "bytes": 38880
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he7",
+   "slow": false,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/en-US-AvaMultilingualNeural/he7.mp3",
+   "bytes": 36288
+  },
+  {
+   "lang": "he",
+   "voice": "en-US-AvaMultilingualNeural",
+   "id": "he7",
+   "slow": true,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/en-US-AvaMultilingualNeural/he7_slow.mp3",
+   "bytes": 44064
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AvaNeural/en1.mp3",
+   "bytes": 43488
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-AvaNeural/en1_slow.mp3",
+   "bytes": 54432
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AvaNeural/en2.mp3",
+   "bytes": 37440
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-AvaNeural/en2_slow.mp3",
+   "bytes": 46368
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AvaNeural/en3.mp3",
+   "bytes": 34272
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-AvaNeural/en3_slow.mp3",
+   "bytes": 42624
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AvaNeural/en4.mp3",
+   "bytes": 32832
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-AvaNeural/en4_slow.mp3",
+   "bytes": 40896
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AvaNeural/en5.mp3",
+   "bytes": 33120
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-AvaNeural/en5_slow.mp3",
+   "bytes": 41184
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AvaNeural/en6.mp3",
+   "bytes": 27360
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-AvaNeural/en6_slow.mp3",
+   "bytes": 33984
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AvaNeural/en7.mp3",
+   "bytes": 32832
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-AvaNeural/en7_slow.mp3",
+   "bytes": 40896
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-AvaNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-AvaNeural/w_adventure_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-AvaNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-AvaNeural/w_beautiful_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-AvaNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-AvaNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-AvaNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-AvaNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-AvaNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-AvaNeural/w_school_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-AvaNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-AvaNeural/w_sheep_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-AvaNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-AvaNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-AvaNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-AvaNeural/w_three_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-AvaNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-AvaNeural/w_world_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-AvaNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-AvaNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-AvaNeural/w_yellow_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-BrianNeural/en1.mp3",
+   "bytes": 39456
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-BrianNeural/en1_slow.mp3",
+   "bytes": 49248
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-BrianNeural/en2.mp3",
+   "bytes": 34272
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-BrianNeural/en2_slow.mp3",
+   "bytes": 42624
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-BrianNeural/en3.mp3",
+   "bytes": 31968
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-BrianNeural/en3_slow.mp3",
+   "bytes": 40032
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-BrianNeural/en4.mp3",
+   "bytes": 29664
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-BrianNeural/en4_slow.mp3",
+   "bytes": 36864
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-BrianNeural/en5.mp3",
+   "bytes": 30816
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-BrianNeural/en5_slow.mp3",
+   "bytes": 38304
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-BrianNeural/en6.mp3",
+   "bytes": 24192
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-BrianNeural/en6_slow.mp3",
+   "bytes": 29952
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-BrianNeural/en7.mp3",
+   "bytes": 28224
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-BrianNeural/en7_slow.mp3",
+   "bytes": 35136
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-BrianNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-BrianNeural/w_adventure_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-BrianNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-BrianNeural/w_beautiful_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-BrianNeural/w_cat.mp3",
+   "bytes": 10368
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-BrianNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-BrianNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-BrianNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-BrianNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-BrianNeural/w_school_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-BrianNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-BrianNeural/w_sheep_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-BrianNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-BrianNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-BrianNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-BrianNeural/w_three_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-BrianNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-BrianNeural/w_world_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-BrianNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-BrianNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-BrianNeural/w_yellow_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-EmmaNeural/en1.mp3",
+   "bytes": 43776
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-EmmaNeural/en1_slow.mp3",
+   "bytes": 54432
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-EmmaNeural/en2.mp3",
+   "bytes": 33696
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-EmmaNeural/en2_slow.mp3",
+   "bytes": 42048
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-EmmaNeural/en3.mp3",
+   "bytes": 35712
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-EmmaNeural/en3_slow.mp3",
+   "bytes": 44640
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-EmmaNeural/en4.mp3",
+   "bytes": 31968
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-EmmaNeural/en4_slow.mp3",
+   "bytes": 39744
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-EmmaNeural/en5.mp3",
+   "bytes": 33408
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-EmmaNeural/en5_slow.mp3",
+   "bytes": 41472
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-EmmaNeural/en6.mp3",
+   "bytes": 27072
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-EmmaNeural/en6_slow.mp3",
+   "bytes": 33696
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-EmmaNeural/en7.mp3",
+   "bytes": 30240
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-EmmaNeural/en7_slow.mp3",
+   "bytes": 37440
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-EmmaNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-EmmaNeural/w_adventure_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-EmmaNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-EmmaNeural/w_beautiful_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-EmmaNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-EmmaNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-EmmaNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-EmmaNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-EmmaNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-EmmaNeural/w_school_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-EmmaNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-EmmaNeural/w_sheep_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-EmmaNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-EmmaNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-EmmaNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-EmmaNeural/w_three_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-EmmaNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-EmmaNeural/w_world_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-EmmaNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-EmmaNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-EmmaNeural/w_yellow_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-JennyNeural/en1.mp3",
+   "bytes": 55872
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-JennyNeural/en1_slow.mp3",
+   "bytes": 69408
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-JennyNeural/en2.mp3",
+   "bytes": 39744
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-JennyNeural/en2_slow.mp3",
+   "bytes": 49536
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-JennyNeural/en3.mp3",
+   "bytes": 48672
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-JennyNeural/en3_slow.mp3",
+   "bytes": 60480
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-JennyNeural/en4.mp3",
+   "bytes": 38016
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-JennyNeural/en4_slow.mp3",
+   "bytes": 47520
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-JennyNeural/en5.mp3",
+   "bytes": 37152
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-JennyNeural/en5_slow.mp3",
+   "bytes": 46080
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-JennyNeural/en6.mp3",
+   "bytes": 32256
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-JennyNeural/en6_slow.mp3",
+   "bytes": 40032
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-JennyNeural/en7.mp3",
+   "bytes": 37152
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-JennyNeural/en7_slow.mp3",
+   "bytes": 46080
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-JennyNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-JennyNeural/w_adventure_slow.mp3",
+   "bytes": 25344
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-JennyNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-JennyNeural/w_beautiful_slow.mp3",
+   "bytes": 24480
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-JennyNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-JennyNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-JennyNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-JennyNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-JennyNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-JennyNeural/w_school_slow.mp3",
+   "bytes": 23904
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-JennyNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-JennyNeural/w_sheep_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-JennyNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-JennyNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-JennyNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-JennyNeural/w_three_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-JennyNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-JennyNeural/w_world_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-JennyNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-JennyNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-JennyNeural/w_yellow_slow.mp3",
+   "bytes": 23328
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en1",
+   "slow": false,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-MichelleNeural/en1.mp3",
+   "bytes": 57312
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en1",
+   "slow": true,
+   "text": "Hello Alon and Eitan! Are you ready for an adventure?",
+   "file": "samples/en-US-MichelleNeural/en1_slow.mp3",
+   "bytes": 71424
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en2",
+   "slow": false,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-MichelleNeural/en2.mp3",
+   "bytes": 41760
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en2",
+   "slow": true,
+   "text": "Today we are going to explore a brand-new world.",
+   "file": "samples/en-US-MichelleNeural/en2_slow.mp3",
+   "bytes": 51840
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en3",
+   "slow": false,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-MichelleNeural/en3.mp3",
+   "bytes": 49248
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en3",
+   "slow": true,
+   "text": "Excellent job! You got the answer right.",
+   "file": "samples/en-US-MichelleNeural/en3_slow.mp3",
+   "bytes": 61344
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en4",
+   "slow": false,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-MichelleNeural/en4.mp3",
+   "bytes": 38880
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en4",
+   "slow": true,
+   "text": "Let's try again, a little more slowly.",
+   "file": "samples/en-US-MichelleNeural/en4_slow.mp3",
+   "bytes": 48672
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en5",
+   "slow": false,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-MichelleNeural/en5.mp3",
+   "bytes": 37728
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en5",
+   "slow": true,
+   "text": "Can you hear the difference between ship and sheep?",
+   "file": "samples/en-US-MichelleNeural/en5_slow.mp3",
+   "bytes": 46944
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en6",
+   "slow": false,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-MichelleNeural/en6.mp3",
+   "bytes": 31968
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en6",
+   "slow": true,
+   "text": "The cat is sitting under the table.",
+   "file": "samples/en-US-MichelleNeural/en6_slow.mp3",
+   "bytes": 40032
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en7",
+   "slow": false,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-MichelleNeural/en7.mp3",
+   "bytes": 35424
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "en7",
+   "slow": true,
+   "text": "I think you are ready for the next challenge.",
+   "file": "samples/en-US-MichelleNeural/en7_slow.mp3",
+   "bytes": 44064
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_adventure",
+   "slow": false,
+   "text": "adventure",
+   "file": "samples/en-US-MichelleNeural/w_adventure.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_adventure",
+   "slow": true,
+   "text": "adventure",
+   "file": "samples/en-US-MichelleNeural/w_adventure_slow.mp3",
+   "bytes": 25056
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_beautiful",
+   "slow": false,
+   "text": "beautiful",
+   "file": "samples/en-US-MichelleNeural/w_beautiful.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_beautiful",
+   "slow": true,
+   "text": "beautiful",
+   "file": "samples/en-US-MichelleNeural/w_beautiful_slow.mp3",
+   "bytes": 24768
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_cat",
+   "slow": false,
+   "text": "cat",
+   "file": "samples/en-US-MichelleNeural/w_cat.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_cat",
+   "slow": true,
+   "text": "cat",
+   "file": "samples/en-US-MichelleNeural/w_cat_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_dog",
+   "slow": false,
+   "text": "dog",
+   "file": "samples/en-US-MichelleNeural/w_dog.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_dog",
+   "slow": true,
+   "text": "dog",
+   "file": "samples/en-US-MichelleNeural/w_dog_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_school",
+   "slow": false,
+   "text": "school",
+   "file": "samples/en-US-MichelleNeural/w_school.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_school",
+   "slow": true,
+   "text": "school",
+   "file": "samples/en-US-MichelleNeural/w_school_slow.mp3",
+   "bytes": 25056
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_sheep",
+   "slow": false,
+   "text": "sheep",
+   "file": "samples/en-US-MichelleNeural/w_sheep.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_sheep",
+   "slow": true,
+   "text": "sheep",
+   "file": "samples/en-US-MichelleNeural/w_sheep_slow.mp3",
+   "bytes": 22752
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_ship",
+   "slow": false,
+   "text": "ship",
+   "file": "samples/en-US-MichelleNeural/w_ship.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_ship",
+   "slow": true,
+   "text": "ship",
+   "file": "samples/en-US-MichelleNeural/w_ship_slow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_three",
+   "slow": false,
+   "text": "three",
+   "file": "samples/en-US-MichelleNeural/w_three.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_three",
+   "slow": true,
+   "text": "three",
+   "file": "samples/en-US-MichelleNeural/w_three_slow.mp3",
+   "bytes": 23040
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_world",
+   "slow": false,
+   "text": "world",
+   "file": "samples/en-US-MichelleNeural/w_world.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_world",
+   "slow": true,
+   "text": "world",
+   "file": "samples/en-US-MichelleNeural/w_world_slow.mp3",
+   "bytes": 22752
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_yellow",
+   "slow": false,
+   "text": "yellow",
+   "file": "samples/en-US-MichelleNeural/w_yellow.mp3",
+   "bytes": 22464
+  },
+  {
+   "lang": "en",
+   "voice": "en-US-MichelleNeural",
+   "id": "w_yellow",
+   "slow": true,
+   "text": "yellow",
+   "file": "samples/en-US-MichelleNeural/w_yellow_slow.mp3",
+   "bytes": 23328
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he1",
+   "slow": false,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/he-IL-AvriNeural/he1.mp3",
+   "bytes": 49536
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he1",
+   "slow": true,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/he-IL-AvriNeural/he1_slow.mp3",
+   "bytes": 61632
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he2",
+   "slow": false,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/he-IL-AvriNeural/he2.mp3",
+   "bytes": 40320
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he2",
+   "slow": true,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/he-IL-AvriNeural/he2_slow.mp3",
+   "bytes": 50112
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he3",
+   "slow": false,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/he-IL-AvriNeural/he3.mp3",
+   "bytes": 57024
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he3",
+   "slow": true,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/he-IL-AvriNeural/he3_slow.mp3",
+   "bytes": 71136
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he4",
+   "slow": false,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/he-IL-AvriNeural/he4.mp3",
+   "bytes": 43200
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he4",
+   "slow": true,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/he-IL-AvriNeural/he4_slow.mp3",
+   "bytes": 53856
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he5",
+   "slow": false,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/he-IL-AvriNeural/he5.mp3",
+   "bytes": 46080
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he5",
+   "slow": true,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/he-IL-AvriNeural/he5_slow.mp3",
+   "bytes": 57600
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he6",
+   "slow": false,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/he-IL-AvriNeural/he6.mp3",
+   "bytes": 41760
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he6",
+   "slow": true,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/he-IL-AvriNeural/he6_slow.mp3",
+   "bytes": 51840
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he7",
+   "slow": false,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/he-IL-AvriNeural/he7.mp3",
+   "bytes": 48384
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-AvriNeural",
+   "id": "he7",
+   "slow": true,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/he-IL-AvriNeural/he7_slow.mp3",
+   "bytes": 60480
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he1",
+   "slow": false,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/he-IL-HilaNeural/he1.mp3",
+   "bytes": 47808
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he1",
+   "slow": true,
+   "text": "שלום אלון ואיתן, איזה כיף שאתם כאן!",
+   "file": "samples/he-IL-HilaNeural/he1_slow.mp3",
+   "bytes": 59328
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he2",
+   "slow": false,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/he-IL-HilaNeural/he2.mp3",
+   "bytes": 38880
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he2",
+   "slow": true,
+   "text": "היום אנחנו יוצאים להרפתקה חדשה.",
+   "file": "samples/he-IL-HilaNeural/he2_slow.mp3",
+   "bytes": 48384
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he3",
+   "slow": false,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/he-IL-HilaNeural/he3.mp3",
+   "bytes": 53280
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he3",
+   "slow": true,
+   "text": "כל הכבוד! הצלחתם לפתור את המשימה.",
+   "file": "samples/he-IL-HilaNeural/he3_slow.mp3",
+   "bytes": 66240
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he4",
+   "slow": false,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/he-IL-HilaNeural/he4.mp3",
+   "bytes": 42048
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he4",
+   "slow": true,
+   "text": "בואו ננסה שוב, הפעם לאט יותר.",
+   "file": "samples/he-IL-HilaNeural/he4_slow.mp3",
+   "bytes": 52416
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he5",
+   "slow": false,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/he-IL-HilaNeural/he5.mp3",
+   "bytes": 44352
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he5",
+   "slow": true,
+   "text": "אלון, הגיע הזמן לאתגר הבא שלך.",
+   "file": "samples/he-IL-HilaNeural/he5_slow.mp3",
+   "bytes": 55008
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he6",
+   "slow": false,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/he-IL-HilaNeural/he6.mp3",
+   "bytes": 40608
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he6",
+   "slow": true,
+   "text": "איתן, מצאת את הצליל הנכון!",
+   "file": "samples/he-IL-HilaNeural/he6_slow.mp3",
+   "bytes": 50400
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he7",
+   "slow": false,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/he-IL-HilaNeural/he7.mp3",
+   "bytes": 45216
+  },
+  {
+   "lang": "he",
+   "voice": "he-IL-HilaNeural",
+   "id": "he7",
+   "slow": true,
+   "text": "עכשיו נקשיב למילה וננסה לומר אותה ביחד.",
+   "file": "samples/he-IL-HilaNeural/he7_slow.mp3",
+   "bytes": 56160
+  }
+ ]
+}

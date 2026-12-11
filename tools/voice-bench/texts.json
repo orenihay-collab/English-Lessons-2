@@ -1,0 +1,21 @@
+{
+ "he": [
+  ["he1","שלום אלון ואיתן, איזה כיף שאתם כאן!"],
+  ["he2","היום אנחנו יוצאים להרפתקה חדשה."],
+  ["he3","כל הכבוד! הצלחתם לפתור את המשימה."],
+  ["he4","בואו ננסה שוב, הפעם לאט יותר."],
+  ["he5","אלון, הגיע הזמן לאתגר הבא שלך."],
+  ["he6","איתן, מצאת את הצליל הנכון!"],
+  ["he7","עכשיו נקשיב למילה וננסה לומר אותה ביחד."]
+ ],
+ "en": [
+  ["en1","Hello Alon and Eitan! Are you ready for an adventure?"],
+  ["en2","Today we are going to explore a brand-new world."],
+  ["en3","Excellent job! You got the answer right."],
+  ["en4","Let's try again, a little more slowly."],
+  ["en5","Can you hear the difference between ship and sheep?"],
+  ["en6","The cat is sitting under the table."],
+  ["en7","I think you are ready for the next challenge."]
+ ],
+ "words": ["cat","dog","ship","sheep","three","yellow","beautiful","adventure","school","world"]
+}

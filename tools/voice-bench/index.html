@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Adventure — מעבדת קולות</title>
+<style>
+:root{--bg:#0f1524;--card:#18203a;--line:#2a3558;--tx:#e9edf7;--mute:#9aa6c7;--ok:#3ddc97;--no:#f0a63a;--ac:#5aa9ff;--sel:#24315a}
+*{box-sizing:border-box}body{margin:0;font-family:Rubik,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+header{position:sticky;top:0;z-index:5;background:#0c1120ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 18px}
+h1{font-size:19px;margin:0 0 4px}.sub{color:var(--mute);font-size:13px;margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--ac)}button.on{background:var(--ac);border-color:var(--ac);color:#06101f;font-weight:600}
+button.ok.on{background:var(--ok);border-color:var(--ok)}button.no.on{background:var(--no);border-color:var(--no)}
+main{padding:16px 18px 60px}.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:13.5px;line-height:1.6;margin-bottom:14px}
+.note b{color:var(--tx)}.wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px}th,td{border-bottom:1px solid var(--line);padding:8px;vertical-align:middle}
+thead th{background:#141b31;position:sticky;top:0;font-weight:600;font-size:13px;text-align:center}
+td.txt{min-width:260px;max-width:380px;font-size:16px}td.txt .en{direction:ltr;unicode-bidi:isolate;text-align:left;display:block;font-family:Andika,"Segoe UI",Arial,sans-serif}
+td.txt .he{direction:rtl;display:block}td.c{text-align:center;white-space:nowrap}
+.vh{display:flex;flex-direction:column;gap:5px;align-items:center;min-width:120px}.vh .n{direction:ltr;font-size:13px}.vh .g{color:var(--mute);font-size:11px}
+.vh .st{display:flex;gap:4px}.vh .st button{min-height:28px;padding:3px 8px;font-size:12px}
+.play{width:40px;height:40px;border-radius:50%;padding:0;font-size:15px}.play.now{background:var(--ok);color:#06101f;border-color:var(--ok);box-shadow:0 0 0 4px #3ddc9744}
+.flag{min-height:26px;padding:2px 7px;font-size:12px;margin-inline-start:4px;opacity:.55}.flag.on{opacity:1;background:var(--no);color:#06101f;border-color:var(--no)}
+.dur{display:block;color:var(--mute);font-size:11px;margin-top:2px;direction:ltr}
+tr.rowplay td{background:var(--sel)}.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.pill.ok{border-color:var(--ok);color:var(--ok)}.pill.no{border-color:var(--no);color:var(--no)}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:14px}.sum .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ltr{direction:ltr;unicode-bidi:isolate}textarea{width:100%;background:#0c1120;color:var(--tx);border:1px solid var(--line);border-radius:8px;font:inherit;padding:6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ מעבדת קולות — English Adventure</h1>
+  <p class="sub">אותו טקסט, כמה קולות. מקשיבים, משווים, מסמנים "מאושר" או "נדחה". שום קול לא מאושר אוטומטית.</p>
+  <div class="bar" id="tabs"></div>
+  <div class="bar">
+    <span class="sub">מהירות:</span>
+    <button id="spN" class="on">רגילה</button><button id="spS">איטית (80%)</button>
+    <span style="flex:1"></span>
+    <button id="stop">■ עצור</button>
+    <button id="exp">⬇ ייצוא החלטות (JSON)</button>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+const TABS=[["he","עברית — משפטי Navi"],["en","English — sentences"],["words","English — מילים לימודיות"],["phon","פונמות"],["browser","אבחון: הקול הנוכחי באפליקציה"],["summary","סיכום החלטות"]];
+const META={
+ "he-IL-HilaNeural":["Hila","אישה · עברית ילידית"],"he-IL-AvriNeural":["Avri","גבר · עברית ילידית"],
+ "en-US-AvaMultilingualNeural":["Ava Multilingual","אישה · קול רב-לשוני (לא ילידי עברית)"],"en-US-AndrewMultilingualNeural":["Andrew Multilingual","גבר · קול רב-לשוני (לא ילידי עברית)"],
+ "en-US-AvaNeural":["Ava","אישה · חמה, רגועה"],"en-US-AndrewNeural":["Andrew","גבר · חם, בטוח"],"en-US-EmmaNeural":["Emma","אישה · ברורה, שיחתית"],
+ "en-US-BrianNeural":["Brian","גבר · נינוח"],"en-US-JennyNeural":["Jenny","אישה · ידידותית"],"en-US-AriaNeural":["Aria","אישה · בטוחה"],
+ "en-US-MichelleNeural":["Michelle","אישה · נעימה"],"en-US-AnaNeural":["Ana","ילדה · קול ילדותי"]};
+const KEY="ea.voicebench.v1";let S=JSON.parse(localStorage.getItem(KEY)||'{"voices":{},"flags":{}}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+let M,tab="he",slow=false,au=new Audio(),seq=0;
+const $=s=>document.querySelector(s);
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x.startsWith("on"))e.addEventListener(x.slice(2),v);else if(x==="cls")e.className=v;else e.setAttribute(x,v);}k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e;};
+let run=0;
+function halt(){au.pause();au.onended=au.onerror=null;document.querySelectorAll(".play.now").forEach(b=>b.classList.remove("now"));try{speechSynthesis.cancel()}catch(e){}}
+function stop(){run++;halt();document.querySelectorAll("tr.rowplay").forEach(r=>r.classList.remove("rowplay"));}
+function play(item,btn){return new Promise(res=>{halt();au=new Audio(item.file+"?v="+encodeURIComponent(M.generated));btn&&btn.classList.add("now");
+ au.onloadedmetadata=()=>{const d=btn&&btn.parentElement.querySelector(".dur");if(d)d.textContent=au.duration.toFixed(2)+"s";};
+ const fin=()=>{btn&&btn.classList.remove("now");res();};au.onended=fin;au.onerror=fin;au.play().catch(fin);});}
+const gap=ms=>new Promise(r=>setTimeout(r,ms));
+function find(voice,id){return M.items.find(x=>x.voice===voice&&x.id===id&&x.slow===slow);}
+function voicesFor(lang){return [...new Set(M.items.filter(x=>x.lang===lang).map(x=>x.voice))].sort((a,b)=>Object.keys(META).indexOf(a)-Object.keys(META).indexOf(b));}
+function vStatus(v){return (S.voices[v]||{}).status||null;}
+function setV(v,st){S.voices[v]=S.voices[v]||{};S.voices[v].status=S.voices[v].status===st?null:st;S.voices[v].at=new Date().toISOString();save();render();}
+function head(v){const st=vStatus(v);return el("th",{},el("div",{cls:"vh"},el("span",{cls:"n"},META[v]?.[0]||v),el("span",{cls:"g"},META[v]?.[1]||""),
+ el("div",{cls:"st"},el("button",{cls:"ok"+(st==="approved"?" on":""),onclick:()=>setV(v,"approved"),title:"מאושר"},"✓ מאושר"),el("button",{cls:"no"+(st==="rejected"?" on":""),onclick:()=>setV(v,"rejected"),title:"נדחה"},"✕ נדחה")),
+ el("button",{onclick:()=>playVoiceAll(v)},"▶ כל הפריטים")));}
+function flagBtn(v,id){const k=v+"|"+id,on=S.flags[k]!=null;return el("button",{cls:"flag"+(on?" on":""),title:on?("הערה: "+S.flags[k]):"סמן בעיית הגייה",onclick:()=>{if(on){delete S.flags[k];}else{const n=prompt("מה לא נשמע נכון? (לא חובה)","");if(n===null)return;S.flags[k]=n;}save();render();}},"⚑");}
+function rows(lang,list){const vs=voicesFor(lang);const tb=el("tbody");
+ for(const[id,text,isEn]of list){const tr=el("tr",{});tr.dataset.id=id;
+  tr.append(el("td",{cls:"txt"},el("span",{cls:isEn?"en":"he"},text),el("button",{style:"margin-top:6px",onclick:()=>playRow(tr,vs,id)},"▶ אותו טקסט בכל הקולות")));
+  for(const v of vs){const it=find(v,id);const td=el("td",{cls:"c"});if(it){const b=el("button",{cls:"play",onclick:()=>{stop();play(it,b);}},"▶");td.append(b,flagBtn(v,id),el("span",{cls:"dur"},""));}else td.append("—");tr.append(td);}
+  tb.append(tr);}
+ return el("div",{cls:"wrap"},el("table",{},el("thead",{},el("tr",{},el("th",{},"הטקסט המדויק"),vs.map(head))),tb));}
+async function playRow(tr,vs,id){stop();const my=run;tr.classList.add("rowplay");const bs=tr.querySelectorAll(".play");
+ for(let i=0;i<vs.length;i++){if(my!==run)break;const it=find(vs[i],id);if(!it)continue;await play(it,bs[i]);if(my!==run)break;await gap(450);}tr.classList.remove("rowplay");}
+async function playVoiceAll(v){stop();const my=run;const col=voicesFor(tab==="he"?"he":"en").indexOf(v);
+ for(const tr of document.querySelectorAll("tbody tr")){if(my!==run)break;const it=find(v,tr.dataset.id);const b=tr.querySelectorAll(".play")[col];if(!it||!b)continue;tr.classList.add("rowplay");await play(it,b);tr.classList.remove("rowplay");if(my!==run)break;await gap(500);}}
+const NOTE={
+ he:"<b>מה לבדוק:</b> מבטא ישראלי טבעי, הטעמות נכונות, שמות <b>אלון</b> ו<b>איתן</b> נשמעים נכון, אין הפסקות מלאכותיות. שני הקולות האחרונים הם קולות רב-לשוניים אנגליים שמדברים עברית — כלולים רק להשוואה, כדי לבדוק אם אפשר קול אחד לשתי השפות (ההמלצה: לא).",
+ en:"<b>What to check:</b> native American pronunciation, final consonants (sheep / ship), natural stress and intonation, no robotic pauses. Note how each voice says <b>Eitan</b> (should be ay-TAHN) and <b>Alon</b> (ah-LOHN) — names can be corrected later with a pronunciation lexicon.",
+ words:"<b>מילים בודדות:</b> זה החומר הלימודי עצמו — כאן הגייה מדויקת חשובה יותר מחום הקול. שימו לב במיוחד ל-<span class='ltr'>ship / sheep</span>, <span class='ltr'>three</span> (TH), <span class='ltr'>world</span> (W ו-R), <span class='ltr'>yellow</span>. מילים קצרות כוללות שקט בסוף — בהפקה הסופית השקט ייחתך."};
+function render(){const m=$("#main");m.innerHTML="";
+ $("#tabs").innerHTML="";TABS.forEach(([k,t])=>$("#tabs").append(el("button",{cls:tab===k?"on":"",onclick:()=>{stop();tab=k;render();}},t)));
+ if(tab==="he"){m.append(el("div",{cls:"note"}));m.lastChild.innerHTML=NOTE.he;m.append(rows("he",M.texts.he.map(([i,t])=>[i,t,false])));}
+ if(tab==="en"){m.append(el("div",{cls:"note"}));m.lastChild.innerHTML=NOTE.en;m.append(rows("en",M.texts.en.map(([i,t])=>[i,t,true])));}
+ if(tab==="words"){m.append(el("div",{cls:"note"}));m.lastChild.innerHTML=NOTE.words;m.append(rows("en",M.texts.words.map(w=>["w_"+w,w,true])));}
+ if(tab==="phon")phon(m);if(tab==="browser")browser(m);if(tab==="summary")summary(m);}
+function phon(m){const n=el("div",{cls:"note"});n.innerHTML="<b>פונמות לא נבדקות כאן — ובכוונה.</b> מנועי TTS נוירוניים מייצרים מילים ומשפטים, אבל צליל בודד כמו /s/ או /æ/ (בלי תנועה נלווית כמו \"סָה\" או \"אֶס\") הם אינם מפיקים באופן אמין, ושירות ההשוואה לא מאפשר הזרקת IPA. פיצול מילה לאותיות והקראתן הוא בדיוק הטעות שה-PRD אוסר.<br><br><b>ההמלצה:</b> הקלטה אנושית של ~44 פונמות (דובר/ת אנגלית אמריקאית, מיקרופון סביר, 2–3 טייקים לכל צליל), ובדיקה מול רשימת IPA. כשההקלטות יהיו — הן ייכנסו לכאן לבדיקה באותו אופן.";m.append(n);
+ const P=[["s","/s/","sun"],["a","/æ/","cat"],["t","/t/","top"],["p","/p/","pig"],["i","/ɪ/","sit"],["n","/n/","net"],["c k","/k/","cat, kid"],["e","/ɛ/","bed"],["h","/h/","hat"],["r","/ɹ/","red"],["m","/m/","map"],["d","/d/","dog"],["g","/g/","go"],["o","/ɒ~ɑ/","hot"],["u","/ʌ/","sun"],["l","/l/","leg"],["f","/f/","fan"],["b","/b/","bat"],["sh","/ʃ/","ship"],["th","/θ/ /ð/","three, this"],["ee","/iː/","sheep"]];
+ const t=el("table",{},el("thead",{},el("tr",{},el("th",{},"אות/צירוף"),el("th",{},"IPA"),el("th",{},"מילת דוגמה"),el("th",{},"סטטוס"))),el("tbody",{},P.map(([a,b,c])=>el("tr",{},el("td",{cls:"c ltr"},a),el("td",{cls:"c ltr"},b),el("td",{cls:"c ltr"},c),el("td",{cls:"c"},el("span",{cls:"pill no"},"ממתין להקלטה"))))));
+ m.append(el("p",{cls:"sub"},"צלילי רבעון 1 של איתן (PRD §5.1) + צלילים קשים לדוברי עברית (§14.6):"),el("div",{cls:"wrap"},t));}
+function browser(m){const n=el("div",{cls:"note"});n.innerHTML="<b>זה מה שהאפליקציה עושה היום:</b> היא משתמשת ב-<span class='ltr'>speechSynthesis</span> של הדפדפן ובוחרת קול לפי מה שמותקן במכשיר. לכן הקול שונה בין מחשב, טאבלט וטלפון, ובחלק מהמכשירים אין בכלל קול עברי — ואז הטקסט העברי מוקרא בקול אנגלי או לא מוקרא. כאן אפשר לשמוע בדיוק מה המכשיר הזה בוחר.";m.append(n);
+ if(!("speechSynthesis" in window)){m.append(el("p",{},"לדפדפן הזה אין speechSynthesis."));return;}
+ const go=()=>{const vs=speechSynthesis.getVoices();const en=vs.filter(v=>/^en(-|_)?US/i.test(v.lang));const pe=en.find(v=>/Google US English|Aria|Jenny|Samantha|Natural/i.test(v.name))||en[0]||vs.find(v=>/^en/i.test(v.lang))||null;const ph=vs.find(v=>/^(he|iw)/i.test(v.lang))||null;
+  const box=el("div",{cls:"sum"},el("div",{cls:"card"},el("b",{},"קול אנגלי שהאפליקציה בוחרת כאן"),el("div",{cls:"ltr"},pe?pe.name+" ("+pe.lang+")"+(pe.localService?" · מקומי":" · רשת"):"אין")),
+   el("div",{cls:"card"},el("b",{},"קול עברי שהאפליקציה בוחרת כאן"),el("div",{cls:"ltr"},ph?ph.name+" ("+ph.lang+")"+(ph.localService?" · מקומי":" · רשת"):"❌ אין קול עברי במכשיר — עברית תושמע בקול לא מתאים או לא תושמע")),
+   el("div",{cls:"card"},el("b",{},"סה\"כ קולות במכשיר"),el("div",{},vs.length+" (en-US: "+en.length+", עברית: "+vs.filter(v=>/^(he|iw)/i.test(v.lang)).length+")")));
+  m.append(box);
+  const say=(t,lang)=>{stop();const u=new SpeechSynthesisUtterance(t);u.lang=lang==="he"?"he-IL":"en-US";const v=lang==="he"?ph:pe;if(v)u.voice=v;u.rate=slow?(lang==="he"?.85:.62):(lang==="he"?1:.88);u.pitch=1.05;speechSynthesis.speak(u);};
+  const tb=el("tbody");[...M.texts.he.map(x=>["he",x[1]]),...M.texts.en.map(x=>["en",x[1]]),...M.texts.words.map(w=>["en",w])].forEach(([l,t])=>tb.append(el("tr",{},el("td",{cls:"txt"},el("span",{cls:l==="en"?"en":"he"},t)),el("td",{cls:"c"},el("button",{cls:"play",onclick:()=>say(t,l)},"▶")))));
+  m.append(el("p",{cls:"sub"},"אותם טקסטים — בקול הדפדפן הנוכחי (להשוואה בלבד):"),el("div",{cls:"wrap"},el("table",{},el("thead",{},el("tr",{},el("th",{},"טקסט"),el("th",{},"קול הדפדפן"))),tb)));};
+ if(speechSynthesis.getVoices().length)go();else{speechSynthesis.onvoiceschanged=()=>{if(tab==="browser")render();};m.append(el("p",{cls:"sub"},"טוען רשימת קולות…"));}}
+function summary(m){const all=[...voicesFor("he").map(v=>["he",v]),...voicesFor("en").map(v=>["en",v])];
+ const n=el("div",{cls:"note"});n.innerHTML="<b>כלל:</b> נדרש בדיוק קול עברי אחד וקול אנגלי אחד במצב <b>מאושר</b>, אחרי האזנה לכל משפטי הבדיקה ולכל המילים. בלי שני האישורים — לא מפיקים קבצים.";m.append(n);
+ const g=el("div",{cls:"sum"});all.forEach(([l,v])=>{const st=vStatus(v);const fl=Object.keys(S.flags).filter(k=>k.startsWith(v+"|"));g.append(el("div",{cls:"card"},el("div",{},el("b",{cls:"ltr"},META[v]?.[0]||v)," ",el("span",{cls:"pill "+(st==="approved"?"ok":st==="rejected"?"no":"")},st==="approved"?"מאושר":st==="rejected"?"נדחה":"לא נבדק")),el("div",{cls:"sub"},(l==="he"?"עברית":"English")+" · "+(META[v]?.[1]||"")),el("div",{cls:"sub"},fl.length?("⚑ "+fl.length+" הערות: "+fl.map(k=>k.split("|")[1]+(S.flags[k]?" ("+S.flags[k]+")":"")).join(", ")):"אין הערות")));});m.append(g);
+ const ah=voicesFor("he").filter(v=>vStatus(v)==="approved"),ae=voicesFor("en").filter(v=>vStatus(v)==="approved");
+ m.append(el("p",{},"עברית מאושרת: ",el("b",{cls:"ltr"},ah.join(", ")||"—")," · English approved: ",el("b",{cls:"ltr"},ae.join(", ")||"—")));
+ if(ah.length>1||ae.length>1)m.append(el("p",{style:"color:var(--no)"},"יש יותר מקול מאושר אחד בשפה — צריך לבחור אחד בלבד לכל שפה."));}
+$("#spN").onclick=()=>{slow=false;$("#spN").classList.add("on");$("#spS").classList.remove("on");stop();render();};
+$("#spS").onclick=()=>{slow=true;$("#spS").classList.add("on");$("#spN").classList.remove("on");stop();render();};
+$("#stop").onclick=stop;
+$("#exp").onclick=()=>{const out={exported:new Date().toISOString(),samplesGenerated:M.generated,engine:M.engine,voices:S.voices,flags:S.flags};const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"})),download:"voice-review.json"});document.body.append(a);a.click();a.remove();};
+Promise.all([fetch("samples/manifest.json").then(r=>r.json()),fetch("texts.json").then(r=>r.json())]).then(([m,t])=>{M=m;M.texts=t;render();});
+</script>
+</body>
+</html>
