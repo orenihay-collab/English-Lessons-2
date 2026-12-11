@@ -26,11 +26,17 @@ UI.float=function(t){var f=h('div',{class:'float'},t);document.body.appendChild(
 UI.modal=function(build){var ov=h('div',{class:'ov',onclick:function(e){if(e.target===ov)close();}});var m=h('div',{class:'modal'});ov.appendChild(m);function close(){ov.remove();}build(m,close);document.body.appendChild(ov);return close;};
 /* bilingual voice buttons */
 UI.spk=function(text,lang,label,o){return h('button',{class:'spk '+(lang==='en'?'en':''),title:lang==='en'?'השמע באנגלית':'השמע בעברית',onclick:function(e){e.stopPropagation();EA.sfx('tap');V.speak(text,lang,o);}},ic('vol'),label||(lang==='en'?'English':'עברית'));};
-UI.instr=function(he,en,extra){
-  var s=UI.kid(),showHe=!s||s.hebrewSupport!=='low';
-  var t=h('div',{class:'t'},showHe?he:'',en?h('span',{class:'en'},en):null);
-  return h('div',{class:'instr'},t,showHe&&V.hasHe()?UI.spk(he,'he'):null,en?UI.spk(en,'en'):null,extra||null);
+/* instructions: pre-readers get a big picture cue (👂 = listen, 👆 = tap, 🗣️ = say) and the Hebrew is spoken for them */
+UI.instr=function(he,en,extra,cue){
+  var s=UI.kid(),showHe=!s||s.hebrewSupport!=='low',pre=E.pre(s);
+  var t=h('div',{class:'t'},cue&&pre?h('span',{class:'cue',onclick:function(){if(V.hasHe())V.speak(he,'he');}},cue):null,showHe?h('span',{class:'ht'},he):'',en&&!pre?h('span',{class:'en'},en):null);
+  return h('div',{class:'instr'},t,showHe&&V.hasHe()?UI.spk(he,'he'):null,en&&!pre?UI.spk(en,'en'):null,extra||null);
 };
+/* pre-readers hear the Hebrew instruction the first few times an activity appears, then the English item */
+UI._led={};UI.lead=function(he,then){var k=UI.kid();if(k&&E.pre(k)&&V.hasHe()&&(UI._led[he]||0)<3){UI._led[he]=(UI._led[he]||0)+1;V.speak(he,'he',{onEnd:function(){setTimeout(then,250);}});}else then();};
+/* celebration: stars burst out of an element */
+UI.burst=function(el,n){if(!el||!el.getBoundingClientRect)return;var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,em=['⭐','✨','🌟','💫','🎉'];n=n||14;
+  for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.4,d=70+Math.random()*90,p=h('span',{class:'spark',style:'left:'+cx+'px;top:'+cy+'px;--x:'+Math.round(Math.cos(a)*d)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;--r:'+Math.round(Math.random()*360)+'deg'},em[i%em.length]);document.body.appendChild(p);(function(p){setTimeout(function(){p.remove();},900);})(p);}};
 UI.avatar=function(id,cls){var c=EA.CHILDREN[id],m=S.media['avatar_'+id];return h('div',{class:'avatar '+(cls||''),style:'background:linear-gradient(135deg,'+c.color+',#1b1f4b)'},m?h('img',{src:m,alt:c.name,referrerpolicy:'no-referrer'}):c.nameHe[0]);};
 UI.stageChip=function(st,review){var x=E.STAGES[st];if(review)return h('span',{class:'stchip',style:'background:#fef3c7;color:#92400e'},'לרענון');return h('span',{class:'stchip',style:'background:'+x.c+'22;color:'+x.c+';border:1px solid '+x.c+'55'},x.he);};
 UI.evBar=function(w){var on=[w&&w.ev.rec>=2,w&&w.ev.firstRecall,w&&w.ev.use,w&&w.st>=5];var cs=['#6366f1','#a855f7','#14b8a6','#22c55e'];return h('span',{class:'ev',title:'זיהוי · שליפה · שימוש · חזרה מאוחרת'},on.map(function(o,i){return h('i',{class:o?'on':'',style:'--c:'+cs[i]});}));};
@@ -50,7 +56,7 @@ UI.nav=function(on){
   var items=[['home','בית','home'],['play','משחקים','game'],['read','סיפורים','book'],['talk','שיחות','chat'],['words','המילים שלי','words'],['journey','המסע','trophy']];
   return h('nav',{class:'bnav'},items.map(function(it){return h('button',{class:on===it[0]?'on':'',onclick:function(){EA.sfx('click');UI.go(it[0]);}},ic(it[2]),it[1]);}));
 };
-UI.page=function(r,on,build){r.appendChild(UI.top());var w=h('div',{class:'wrap'});r.appendChild(w);build(w);r.appendChild(UI.nav(on));};
+UI.page=function(r,on,build){var k=UI.kid();document.body.classList.toggle('pre',!!k&&E.pre(k));r.appendChild(UI.top());var w=h('div',{class:'wrap'});r.appendChild(w);build(w);r.appendChild(UI.nav(on));};
 
 /* ---------- sound & accessibility ---------- */
 UI.soundPanel=function(){

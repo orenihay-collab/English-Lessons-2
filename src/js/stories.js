@@ -9,7 +9,7 @@ function play(k,text,slow){V.speak(text,'en',{slow:slow,onWord:function(i){Array
 UI.screens.read=function(r){
   var s=UI.kid();
   UI.page(r,'read',function(w){
-    w.appendChild(h('h1',{},'סיפורים'));w.appendChild(h('p',{class:'mute mt'},'כל משפט מוקרא באנגלית — אפשר ללחוץ על כל מילה מסומנת כדי לשמוע ולראות תרגום.'));
+    w.appendChild(h('h1',{},'סיפורים'));w.appendChild(h('p',{class:'mute mt'},E.pre(s)?'🎧 סיפורים להאזנה: נאבי מקריא כל משפט, ואתם מקשיבים ולוחצים על מילים כדי לשמוע אותן שוב. לא צריך לדעת לקרוא!':'כל משפט מוקרא באנגלית — אפשר ללחוץ על כל מילה מסומנת כדי לשמוע ולראות תרגום.'));
     var g=h('div',{class:'grid g3 mt2'});
     var KIND={adventure:'הרפתקה',reading:'קטע קריאה'};
     EA.STORIES.slice().sort(function(a,b){return (a.level||1)-(b.level||1);}).forEach(function(st){var wd=EA.WORLDS.find(function(x){return x.id===st.world;}),done=s.stories[st.id];
@@ -26,11 +26,11 @@ UI.screens.story=function(r,p){
     var info=h('div',{class:'small',style:'min-height:28px;margin-top:10px'});
     function page(){
       box.innerHTML='';var L=st.lines[i];
-      box.appendChild(UI.instr('קראו והקשיבו · משפט '+(i+1)+' מתוך '+st.lines.length,st.en,h('button',{class:'spk',onclick:function(){showHe=!showHe;page();}},showHe?'הסתר עברית':'הצג עברית')));
+      box.appendChild(UI.instr((E.pre(s)?'מקשיבים':'קראו והקשיבו')+' · משפט '+(i+1)+' מתוך '+st.lines.length,st.en,h('button',{class:'spk',onclick:function(){showHe=!showHe;page();}},showHe?'הסתר עברית':'הצג עברית')));
       var k=karaoke(L.en,function(wd){info.innerHTML='';info.appendChild(h('span',{},h('b',{class:'en'},wd.en),' = ',h('b',{},UI.he(wd))));});
       box.appendChild(h('div',{style:'padding:20px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0'},k,showHe?h('p',{class:'mute mt'},L.he):null,info));
       var chosen=!L.choices;
-      if(L.choices){var cbox=h('div',{class:'choices mt'});L.choices.forEach(function(c){var b=h('button',{class:'choice'},h('span',{class:'en hw'},c.en),showHe&&c.he?h('span',{class:'small mute'},c.he):null);b.onclick=function(){EA.sfx('ok');chosen=true;cbox.innerHTML='';var rk=karaoke(c.reEn||c.en);cbox.appendChild(h('div',{style:'padding:16px;border-radius:16px;background:#ecfdf5;border:1px solid #a7f3d0'},rk,showHe&&c.reHe?h('p',{class:'small mt'},c.reHe):null));play(rk,c.reEn||c.en);if(nextBtn)nextBtn.disabled=false;};cbox.appendChild(b);});box.appendChild(cbox);}
+      if(L.choices){var cbox=h('div',{class:'choices mt'});L.choices.forEach(function(c){var b=h('button',{class:'choice'},h('span',{class:'en hw'},c.en),showHe&&c.he?h('span',{class:'small mute'},c.he):null,h('span',{class:'spk en',onclick:function(e){e.stopPropagation();V.speak(c.en,'en');}},'🔊'));b.onclick=function(){EA.sfx('ok');chosen=true;cbox.innerHTML='';var rk=karaoke(c.reEn||c.en);cbox.appendChild(h('div',{style:'padding:16px;border-radius:16px;background:#ecfdf5;border:1px solid #a7f3d0'},rk,showHe&&c.reHe?h('p',{class:'small mt'},c.reHe):null));play(rk,c.reEn||c.en);if(nextBtn)nextBtn.disabled=false;};cbox.appendChild(b);});box.appendChild(cbox);}
       var nextBtn;
       box.appendChild(h('div',{class:'row wrapf mt',style:'gap:8px'},h('button',{class:'btn pri',onclick:function(){play(k,L.en);}},ic('play'),'הקרא'),h('button',{class:'btn lite',onclick:function(){play(k,L.en,true);}},ic('snail'),'לאט'),
         E.canSpeak(s)?h('button',{class:'btn lite',onclick:function(){var b=this;b.disabled=true;info.textContent='מקשיבים — קראו את המשפט בקול...';V.listen(L.en,function(t,sc){b.disabled=false;info.innerHTML=sc>=65?'<b style="color:#15803d">קריאה נהדרת! '+sc+'%</b>':'שמעתי '+sc+'% מהמשפט — נסו שוב, לאט וברור.';if(sc>=65){EA.sfx('ok');s.counters.speaks=(s.counters.speaks||0)+1;S.save(s.id);}},function(){b.disabled=false;info.textContent='המיקרופון לא זמין כרגע.';});}},ic('mic'),'אני קורא בקול'):null,
@@ -47,7 +47,8 @@ UI.screens.story=function(r,p){
         box.innerHTML='';var Q=st.q[qi];
         box.appendChild(UI.instr(Q.he,Q.en));
         var g=h('div',{class:'choices'}),locked=false;
-        Q.a.map(function(t,j){return {t:t,j:j};}).forEach(function(o){var b=h('button',{class:'choice'},h('span',{class:'en hw'},o.t));b.onclick=function(){if(locked)return;locked=true;var ok=o.j===Q.ok;if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)g.children[Q.ok].classList.add('ok');EA.sfx(ok?'ok':'no');V.speak(Q.a[Q.ok],'en');
+        var pics=E.pre(s)&&Q.a.every(function(t){var x=EA.VOCAB.find(function(v){return v.en.toLowerCase()===String(t).toLowerCase();});return x&&EA.hasArt(x.art);});
+        Q.a.map(function(t,j){return {t:t,j:j};}).forEach(function(o){var vw=pics&&EA.VOCAB.find(function(v){return v.en.toLowerCase()===String(o.t).toLowerCase();});var b=h('button',{class:'choice'},vw?h('span',{html:EA.art(vw.art,'',vw.en)}):h('span',{class:'en hw'},o.t),h('span',{class:'spk en',onclick:function(e){e.stopPropagation();V.speak(o.t,'en');}},'🔊'));b.onclick=function(){if(locked)return;locked=true;var ok=o.j===Q.ok;if(ok){score++;UI.burst(b);}b.classList.add(ok?'ok':'no');if(!ok)g.children[Q.ok].classList.add('ok');EA.sfx(ok?'ok':'no');V.speak(Q.a[Q.ok],'en');
           if(!ok&&Q.why)box.appendChild(h('p',{class:'small mt',style:'padding:10px 14px;border-radius:12px;background:#fef3c7'},Q.why));
           setTimeout(function(){qi++;if(qi<st.q.length)q();else end();},!ok&&Q.why?2600:1300);};g.appendChild(b);});
         box.appendChild(g);setTimeout(function(){V.speak(Q.en,'en');},200);

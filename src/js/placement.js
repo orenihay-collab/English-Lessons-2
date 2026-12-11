@@ -7,9 +7,9 @@ var UI=EA.UI,h=UI.h,ic=UI.ic,E=EA.Engine,V=EA.Voice,S=EA.Store;
 var SKILL_HE={vocab:'אוצר מילים',listening:'הבנת הנשמע',reading:'קריאה',speaking:'דיבור',writing:'דקדוק וכתיבה'};
 
 /* Adaptive order: easiest first; a skill with 2 misses stops (its harder items are skipped). */
-function nextItem(st){
-  var pool=EA.PLACEMENT.filter(function(q){return !st.done[q.id]&&!st.stopped[q.skill];});
-  pool.sort(function(a,b){return a.d-b.d||EA.PLACEMENT.indexOf(a)-EA.PLACEMENT.indexOf(b);});
+function nextItem(st,items){
+  var pool=items.filter(function(q){return !st.done[q.id]&&!st.stopped[q.skill];});
+  pool.sort(function(a,b){return a.d-b.d||items.indexOf(a)-items.indexOf(b);});
   return pool[0]||null;
 }
 /* Rating from evidence: each correct item adds weight by its difficulty; misses subtract less. */
@@ -17,6 +17,17 @@ function rate(res,start){
   var r=start;
   res.forEach(function(x){r+=x.ok?60+40*x.d:-(45-10*x.d);});
   return Math.max(700,Math.min(1500,Math.round(r)));
+}
+/* Pre-reader placement: everything by sound and picture. Reading is checked with 3 picture items
+ * (word shown, no audio); only a child who gets all 3 right is switched to reading tasks. */
+function preItems(s){
+  var pool=EA.VOCAB.filter(function(w){return EA.hasArt(w.art)&&!E.multi(w);}),used={},out=[],n=0;
+  function pick(d){var c=E.shuffle(pool.filter(function(w){return w.d===d&&!used[w.id];}));var w=c[0]||E.shuffle(pool.filter(function(x){return !used[x.id];}))[0];used[w.id]=1;return w;}
+  function opts(w){var a=E.shuffle([w].concat(E.distractors(s,w,2,true)));return {a:a,ok:a.indexOf(w)};}
+  [1,1,2,2,3,3].forEach(function(d){var w=pick(d),o=opts(w);out.push({id:'ph'+(n++),pic:'hear',skill:'listening',d:d,w:w,a:o.a,ok:o.ok,he:'הקשיבו — איזו תמונה שמעתם?',cue:'👂 ➜ 👆'});});
+  [1,1,2].forEach(function(d){var w=pick(d),o=opts(w);out.push({id:'pr'+(n++),pic:'read',skill:'reading',d:d,w:w,a:o.a,ok:o.ok,he:'מישהו יודע לקרוא את המילה? בחרו תמונה (אפשר גם לנחש!)',cue:'👀 🔤 ➜ 👆'});});
+  if(E.canSpeak(s))[1,2].forEach(function(d){var w=pick(d);out.push({id:'ps'+(n++),pic:'say',skill:'speaking',d:d,w:w,he:'שמעו ואמרו אחריי בקול!',cue:'👂 ➜ 🗣️'});});
+  return out;
 }
 EA.Placement={
   needed:function(s){return !s.placement;},
@@ -28,7 +39,7 @@ EA.Placement={
 
 UI.screens.placement=function(r){
   var s=UI.kid();if(!s){UI.go('picker');return;}
-  var st={done:{},stopped:{},miss:{},res:[],i:0},total=EA.PLACEMENT.length;
+  var pre=E.pre(s),items=pre?preItems(s):EA.PLACEMENT,st={done:{},stopped:{},miss:{},res:[],i:0},total=items.length;
   UI.page(r,'home',function(w){
     var box=h('div',{class:'stage'});
     var bar=h('div',{class:'bar',style:'margin-bottom:12px'},h('i',{style:'width:0%'}));
@@ -51,8 +62,9 @@ UI.screens.placement=function(r){
       progress();
     }
     function step(){
-      var q=nextItem(st);if(!q){finish();return;}
+      var q=nextItem(st,items);if(!q){finish();return;}
       box.innerHTML='';
+      if(q.pic){picItem(q);return;}
       box.appendChild(UI.instr(q.he,q.en));
       if(q.audio)box.appendChild(h('div',{class:'row',style:'gap:8px;margin:8px 0'},h('button',{class:'btn pri',onclick:function(){V.speak(q.audio,'en');}},ic('play'),'השמע'),h('button',{class:'btn lite',onclick:function(){V.speak(q.audio,'en',{slow:true});}},ic('snail'),'לאט')));
       if(q.say){speakItem(q);return;}
@@ -83,6 +95,25 @@ UI.screens.placement=function(r){
       box.appendChild(row);box.appendChild(info);
       setTimeout(function(){V.speak(q.say,'en');},250);
     }
+    function picItem(q){
+      var w=q.w;
+      box.appendChild(UI.instr(q.he,'',null,q.cue));
+      if(q.pic==='hear'){var ear=h('button',{class:'ear huge',onclick:function(){V.speak(w.en,'en');}},'🔊');box.appendChild(h('div',{class:'col center',style:'align-items:center'},ear));}
+      if(q.pic==='read')box.appendChild(h('div',{class:'word-big giant pop-in',style:'text-align:center'},w.en));
+      if(q.pic==='say'){
+        box.appendChild(h('div',{class:'col center',style:'align-items:center;gap:10px'},h('div',{class:'hero-art sm pop-in'},h('span',{html:EA.art(w.art,'alive',w.en)})),h('div',{class:'word-big'},w.en),h('button',{class:'ear',onclick:function(){V.speak(w.en,'en');}},'🔊')));
+        var info=h('p',{class:'small center',style:'min-height:24px'});
+        var mic=h('button',{class:'mic',onclick:function(){mic.disabled=true;info.textContent='מקשיבים...';V.listen(w.en,function(t,sc){var ok=sc>=60;answer(q,ok,t);info.innerHTML=ok?'<b style="color:#15803d">נשמע מצוין!</b>':'יפה שניסית!';EA.sfx(ok?'ok':'tap');if(ok)UI.burst(mic);setTimeout(step,1500);},function(){answer(q,false,'nomic');step();});}},ic('mic'));
+        box.appendChild(h('div',{class:'col center mt',style:'align-items:center;gap:8px'},mic,info,h('button',{class:'btn lite sm',onclick:function(){st.done[q.id]=1;progress();step();}},'דלג')));
+        setTimeout(function(){UI.lead(q.he,function(){V.speak(w.en,'en');});},250);return;
+      }
+      var g=h('div',{class:'choices'}),locked=false;
+      q.a.forEach(function(o,j){var b=h('button',{class:'choice'},h('span',{html:EA.art(o.art,'',o.en)}));
+        b.onclick=function(){if(locked)return;locked=true;var ok=j===q.ok;b.classList.add(ok?'ok':'no');if(ok)UI.burst(b);else g.children[q.ok].classList.add('ok');EA.sfx(ok?'ok':'tap');answer(q,ok,o.en);V.speak(w.en,'en');setTimeout(step,1300);};
+        g.appendChild(b);});
+      box.appendChild(g);
+      if(q.pic==='hear')setTimeout(function(){UI.lead(q.he,function(){V.speak(w.en,'en');});},250);
+    }
     function finish(){
       var start=EA.CHILDREN[s.id]&&EA.CHILDREN[s.id].startR||1000,skills={};
       Object.keys(SKILL_HE).forEach(function(k){
@@ -92,7 +123,8 @@ UI.screens.placement=function(r){
         skills[k]={ok:res.filter(function(x){return x.ok;}).length,n:res.length,rating:rating};
         if(s.skills[k]!=null)s.skills[k]=rating;
       });
-      s.placement={date:S.today(),skills:skills,answers:st.res};
+      if(pre){var rd=st.res.filter(function(x){return x.skill==='reading';});s.reader=rd.length>=3&&rd.every(function(x){return x.ok;});delete s._track;}
+      s.placement={date:S.today(),skills:skills,answers:st.res,mode:pre?'pre':'text',reader:!!s.reader};
       s.xp+=20;S.save(s.id);EA.sfx('win');UI.confetti();
       box.innerHTML='';
       var list=EA.Placement.summary(s);

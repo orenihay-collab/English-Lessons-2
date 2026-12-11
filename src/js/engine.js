@@ -28,7 +28,10 @@ var ACT={
   sentence:{kind:'use',skill:'reading',base:1160,he:'בניית משפט',en:'Build a Sentence'},
   story:{kind:'use',skill:'reading',base:1100,he:'סיפור',en:'Story'},
   dialog:{kind:'use',skill:'speaking',base:1100,he:'שיחה',en:'Dialog'},
-  game:{kind:'rec',skill:'listening',base:900,he:'משחק',en:'Game'}
+  game:{kind:'rec',skill:'listening',base:900,he:'משחק',en:'Game'},
+  /* pre-reader activities: no reading required */
+  soundpick:{kind:'recall',skill:'vocab',base:1000,he:'איך קוראים לזה?',en:'Which Sound?'},
+  hearsent:{kind:'use',skill:'listening',base:1060,he:'מקשיבים למשפט',en:'Listen to a Sentence'}
 };
 var E={STAGES:STAGES,ACT:ACT,INT:INT,DAY:DAY};
 function today(){return EA.Store.today();}
@@ -37,6 +40,8 @@ E.ws=ws;
 E.multi=function(word){return /\s/.test(word.en);};
 E.itemDiff=function(word,act){return (ACT[act].base||900)+(word.d-1)*120+(word.en.length>7?60:0);};
 E.expected=function(r,d){return 1/(1+Math.pow(10,(d-r)/400));};
+/* pre-reader: the child cannot read English words yet — every task must work by sound and picture */
+E.pre=function(s){return !s||!s.reader;};
 E.canSpeak=function(s){return EA.Voice.canListen()&&!s._noMic&&s.mic!==false;};
 
 /* ---- recording an answer: updates evidence, stage, schedule, skill rating, log ---- */
@@ -81,6 +86,12 @@ E.record=function(s,word,act,res){
 E.nextAct=function(s,word){
   var w=ws(s,word.id),art=EA.hasArt(word.art),multi=E.multi(word),r=s.skills,pick=function(arr){arr=arr.filter(Boolean);return arr[(w?w.a:0)%arr.length];};
   if(!w||w.st===0)return 'discover';
+  if(E.pre(s)){
+    if(w.st===1)return pick([art&&'listen',word.cat==='phonics'&&art&&'phonics',art&&'listen',!art&&'soundpick']);
+    if(w.st===2||w.review)return pick([E.canSpeak(s)&&'speak','soundpick']);
+    if(w.st===3)return 'hearsent';
+    return pick([E.canSpeak(s)&&'speak','soundpick','hearsent']);
+  }
   var young=!s.typing;
   if(w.st===1){
     if(young)return pick([art&&'picture','listen',word.cat==='phonics'&&'phonics',art&&'listen']);
@@ -102,8 +113,9 @@ E.nextAct=function(s,word){
 
 /* ---- track (each child has a different path) ---- */
 E.track=function(s){
-  if(s._track)return s._track;var t=EA.TRACKS[s.id],out=[];
-  [1,2,3].forEach(function(d){t.cats.forEach(function(c){EA.VOCAB.forEach(function(w){if(w.cat===c&&w.d===d)out.push(w.id);});});});
+  if(s._track)return s._track;var t=EA.TRACKS[s.id],out=[],pre=E.pre(s);
+  /* pre-readers learn only words that can be shown as a picture, single words first */
+  [1,2,3].forEach(function(d){t.cats.forEach(function(c){EA.VOCAB.forEach(function(w){if(w.cat===c&&w.d===d&&(!pre||(EA.hasArt(w.art)&&!E.multi(w))))out.push(w.id);});});});
   Object.defineProperty(s,'_track',{value:out,enumerable:false,configurable:true});return out;
 };
 E.distractors=function(s,word,n,needArt){
@@ -138,13 +150,13 @@ E.plan=function(s,o){
     if(ni<news.length){var nw=EA.WORD[news[ni++]];plan.push({w:nw,act:'discover'});pend.push({w:nw,at:plan.length+1});}
     if(ri<reviews.length)take(reviews[ri++]);
     var ready=pend.filter(function(p){return plan.length>=p.at;});
-    if(ready.length){var pr=ready[0];pend.splice(pend.indexOf(pr),1);var art=EA.hasArt(pr.w.art);plan.push({w:pr.w,act:art?'picture':(s.typing?'meaning':'listen'),after:'discover'});}
-    else if(ri>=reviews.length&&ni>=news.length&&pend.length){var p2=pend.shift();plan.push({w:p2.w,act:EA.hasArt(p2.w.art)?'listen':'meaning',after:'discover'});}
+    if(ready.length){var pr=ready[0];pend.splice(pend.indexOf(pr),1);var art=EA.hasArt(pr.w.art);plan.push({w:pr.w,act:E.pre(s)?(art?'listen':'soundpick'):art?'picture':(s.typing?'meaning':'listen'),after:'discover'});}
+    else if(ri>=reviews.length&&ni>=news.length&&pend.length){var p2=pend.shift();plan.push({w:p2.w,act:EA.hasArt(p2.w.art)?'listen':(E.pre(s)?'soundpick':'meaning'),after:'discover'});}
   }
   /* finish with a transfer/usage challenge when a word is ready for it */
   var inPlan={};plan.forEach(function(p){inPlan[p.w.id]=1;});
   var ch=started.filter(function(id){return s.words[id].st===3&&!inPlan[id];})[0];
-  if(ch&&plan.length<target+news.length)plan.push({w:EA.WORD[ch],act:s.typing?'sentence':'cloze'});
+  if(ch&&plan.length<target+news.length)plan.push({w:EA.WORD[ch],act:E.pre(s)?'hearsent':s.typing?'sentence':'cloze'});
   return plan.slice(0,target+news.length);
 };
 

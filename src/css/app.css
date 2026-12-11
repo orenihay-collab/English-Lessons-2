@@ -203,3 +203,55 @@ svg.art{display:block}
 body.rm *,body.rm *::before,body.rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 :focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:9px}
+
+/* ===== Pre-reader mode (both kids are absolute beginners): huge text, picture + sound first, lively motion ===== */
+body.pre .word-big{font-size:clamp(3.4rem,11vw,6rem)}
+body.pre .word-big.giant{font-size:clamp(4rem,14vw,7.5rem);line-height:1}
+body.pre .instr .t{font-size:1.45rem;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+body.pre .choice{border-width:4px;border-radius:28px;padding:18px}
+body.pre .choice svg.art{width:130px;height:130px}
+body.pre .choice .hw{font-size:1.6em}
+body.pre .karaoke{font-size:2.1rem;line-height:1.6}
+body.pre .btn.big{font-size:1.45rem;padding:18px 34px;border-radius:24px}
+.heb{font-size:2rem;color:#1b1f4b}
+.cue{font-size:2.4rem;letter-spacing:4px;cursor:pointer;display:inline-block;animation:float 3s ease-in-out infinite;direction:ltr}
+.ht{display:block}
+/* round sound buttons */
+.ear{width:76px;height:76px;border-radius:50%;font-size:2.2rem;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;box-shadow:0 10px 24px rgba(59,130,246,.45);transition:transform .15s var(--spring)}
+.ear:hover{transform:scale(1.08)}.ear:active{transform:scale(.94)}
+.ear.slow{background:linear-gradient(135deg,#10b981,#14b8a6);box-shadow:0 10px 24px rgba(16,185,129,.4)}
+.ear.sent{background:linear-gradient(135deg,#f59e0b,#f97316);box-shadow:0 10px 24px rgba(249,115,22,.4)}
+.ear.sm{width:58px;height:58px;font-size:1.6rem}
+.ear.huge{width:140px;height:140px;font-size:4rem;animation:breathe 2.4s ease-in-out infinite}
+.ear.talk,.sbub.talk{animation:talk .45s ease-in-out infinite alternate}
+/* hero picture on the discover screen */
+.hero-art{width:min(300px,70vw);height:min(300px,70vw);border-radius:40px;background:radial-gradient(circle at 50% 40%,#fff,#e0f2fe);box-shadow:0 18px 40px rgba(30,64,175,.25);display:grid;place-items:center;border:5px solid #fff}
+.hero-art svg{width:78%;height:78%}
+.hero-art.sm{width:min(200px,50vw);height:min(200px,50vw)}
+.hero-art.wig{animation:wiggle .6s var(--spring)}
+/* sound bubbles (soundpick) */
+.sbubbles{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);flex-wrap:wrap;margin-top:18px}
+.sbub{width:clamp(110px,26vw,150px);height:clamp(110px,26vw,150px);border-radius:50%;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 12px 26px rgba(0,0,0,.22),inset 0 -8px 0 rgba(0,0,0,.15);border:5px solid #fff;transition:transform .15s var(--spring)}
+.sbub .face{font-size:3rem}.sbub .wave{font-size:1.4rem;opacity:.9}
+.sbub:hover:not(:disabled){transform:translateY(-4px) scale(1.04)}
+.sbub.ok{outline:6px solid #22c55e;animation:pop .45s var(--spring)}
+.sbub.no{opacity:.55;animation:shake .35s}
+/* pre-reader feedback */
+.pfb{justify-content:center;text-align:center;gap:18px;padding:18px 22px}
+.pfb .fbmark{font-size:3rem;animation:pop .5s var(--spring)}
+.pfb .fbart{width:120px;height:120px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:var(--sh2)}
+.pfb .fbart svg{width:96px;height:96px}
+.nextb{font-size:2rem!important;min-width:110px}
+/* motion for everyone */
+.choices>.choice{animation:popin .42s var(--spring) both}
+.choices>.choice:nth-child(2){animation-delay:.08s}.choices>.choice:nth-child(3){animation-delay:.16s}.choices>.choice:nth-child(4){animation-delay:.24s}
+.choices>.choice.ok{animation:pop .4s var(--spring)}.choices>.choice.no{animation:shake .35s}
+.pop-in{animation:popin .5s var(--spring) both}
+.stage{animation:rise .35s var(--ease)}
+.spark{position:fixed;z-index:9999;pointer-events:none;font-size:1.6rem;transform:translate(-50%,-50%);animation:conf .85s cubic-bezier(.2,.8,.3,1) forwards}
+.tile{transition:transform .18s var(--spring)}.tile:hover{transform:translateY(-4px) rotate(-.6deg)}
+@keyframes popin{0%{opacity:0;transform:scale(.6) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(59,130,246,.45)}50%{transform:scale(1.06);box-shadow:0 14px 36px rgba(99,102,241,.6)}}
+@keyframes talk{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-8deg) scale(1.06)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.ear.huge,.cue,.choices>.choice,.pop-in{animation:none}}

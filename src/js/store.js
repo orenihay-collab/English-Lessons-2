@@ -2,13 +2,13 @@
 (function(){
 var KEY='ea3.child.',SHARED='ea3.shared',VER=3;
 var CHILDREN={
-  alon:{id:'alon',name:'Alon',nameHe:'אלון',grade:'כיתה ד׳',color:'#2563eb',hebrewSupport:'medium',typing:true,startR:1100},
-  eitan:{id:'eitan',name:'Eitan',nameHe:'איתן',grade:'כיתה ב׳',color:'#0d9488',hebrewSupport:'high',typing:false,startR:900}
+  alon:{id:'alon',name:'Alon',nameHe:'אלון',grade:'כיתה ד׳',color:'#2563eb',hebrewSupport:'high',typing:false,reader:false,startR:950},
+  eitan:{id:'eitan',name:'Eitan',nameHe:'איתן',grade:'כיתה ב׳',color:'#0d9488',hebrewSupport:'high',typing:false,reader:false,startR:900}
 };
 function today(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function fresh(id){
   var b=CHILDREN[id],r=b.startR;
-  return {v:VER,id:id,name:b.name,nameHe:b.nameHe,grade:b.grade,color:b.color,hebrewSupport:b.hebrewSupport,typing:b.typing,
+  return {v:VER,id:id,name:b.name,nameHe:b.nameHe,grade:b.grade,color:b.color,hebrewSupport:b.hebrewSupport,typing:b.typing,reader:b.reader,
     dailyTasks:EA.TRACKS[id].tasks,newPerDay:EA.TRACKS[id].newPerDay,
     xp:0,stars:0,streak:0,lastDay:'',missionDays:{},missions:0,
     skills:{listening:r,reading:r,speaking:r,writing:r,vocab:r},
@@ -22,6 +22,8 @@ Store.load=function(){
   Store.ids.forEach(function(id){
     var s=null;try{s=JSON.parse(localStorage.getItem(KEY+id)||'null');}catch(e){}
     if(!s||s.v!==VER)s=fresh(id);
+    /* both children are absolute beginners: existing profiles start as pre-readers until reading is shown */
+    if(s.reader===undefined){s.reader=false;s.typing=false;s.hebrewSupport='high';}
     Store.children[id]=s;
   });
   try{Store.shared=JSON.parse(localStorage.getItem(SHARED)||'null');}catch(e){}
